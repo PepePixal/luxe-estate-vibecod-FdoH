@@ -1,10 +1,24 @@
+import { Suspense } from 'react';
 import NavBar from './components/ui/NavBar';
 import SearchBar from './components/ui/SearchBar';
 import FeaturedPropertyCard from './components/properties/FeaturedPropertyCard';
 import PropertyCard from './components/properties/PropertyCard';
-import { featuredProperties, marketProperties } from './lib/mockData';
+import Pagination from './components/ui/Pagination';
+import { getFeaturedProperties, getMarketProperties } from './lib/properties';
 
-export default function Home() {
+interface HomeProps {
+  searchParams: Promise<{ page?: string }>;
+}
+
+export default async function Home({ searchParams }: HomeProps) {
+  const params = await searchParams;
+  const currentPage = Math.max(1, parseInt(params.page ?? '1', 10) || 1);
+
+  const [featured, market] = await Promise.all([
+    getFeaturedProperties(),
+    getMarketProperties(currentPage),
+  ]);
+
   return (
     <>
       <NavBar />
@@ -24,7 +38,7 @@ export default function Home() {
             </a>
           </div>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            {featuredProperties.map(property => (
+            {featured.map(property => (
               <FeaturedPropertyCard key={property.id} property={property} />
             ))}
           </div>
@@ -42,18 +56,20 @@ export default function Home() {
               <button className="px-4 py-1.5 rounded-md text-sm font-medium text-nordic-muted hover:text-nordic-dark">Rent</button>
             </div>
           </div>
-          
+
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            {marketProperties.map(property => (
+            {market.properties.map(property => (
               <PropertyCard key={property.id} property={property} />
             ))}
           </div>
-          
-          <div className="mt-12 text-center">
-            <button className="px-8 py-3 bg-white border border-nordic-dark/10 hover:border-mosque hover:text-mosque text-nordic-dark font-medium rounded-lg transition-all hover:shadow-md">
-              Load more properties
-            </button>
-          </div>
+
+          <Suspense fallback={null}>
+            <Pagination
+              currentPage={market.currentPage}
+              totalPages={market.totalPages}
+              totalCount={market.totalCount}
+            />
+          </Suspense>
         </section>
       </main>
     </>
