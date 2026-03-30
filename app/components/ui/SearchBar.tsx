@@ -1,6 +1,46 @@
-import React from 'react';
+'use client';
+
+import React, { useState } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
+import FiltersModal from './FiltersModal';
 
 export default function SearchBar() {
+  const [isFiltersOpen, setIsFiltersOpen] = useState(false);
+  const router = useRouter();
+  const searchParams = useSearchParams();
+
+  const currentType = searchParams.get('type') || 'All';
+  const currentLocation = searchParams.get('location') || '';
+
+  const [locationStr, setLocationStr] = useState(currentLocation);
+
+  const handleSearch = () => {
+    const params = new URLSearchParams(searchParams.toString());
+    if (locationStr) params.set('location', locationStr);
+    else params.delete('location');
+    params.set('page', '1'); // reset pagination
+    router.push(`/?${params.toString()}`);
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === 'Enter') handleSearch();
+  };
+
+  const handleTypeSelect = (type: string) => {
+    const params = new URLSearchParams(searchParams.toString());
+    if (type !== 'All') params.set('type', type);
+    else params.delete('type');
+    params.set('page', '1');
+    router.push(`/?${params.toString()}`);
+  };
+
+  const typeClasses = (type: string) => 
+    `whitespace-nowrap px-5 py-2 rounded-full text-sm font-medium transition-all ${
+      currentType === type 
+      ? 'bg-nordic-dark text-white shadow-lg shadow-nordic-dark/10 hover:-translate-y-0.5' 
+      : 'bg-white border border-nordic-dark/5 text-nordic-muted hover:text-nordic-dark hover:border-mosque/50 hover:bg-mosque/5'
+    }`;
+
   return (
     <div className="max-w-3xl mx-auto text-center space-y-8">
       <h1 className="text-4xl md:text-5xl lg:text-6xl font-light text-nordic-dark leading-tight">
@@ -18,33 +58,47 @@ export default function SearchBar() {
           className="block w-full pl-12 pr-4 py-4 rounded-xl border-none bg-white text-nordic-dark shadow-soft placeholder-nordic-muted/60 focus:outline-none focus:ring-2 focus:ring-mosque transition-all text-lg" 
           placeholder="Search by city, neighborhood, or address..." 
           type="text" 
+          value={locationStr}
+          onChange={(e) => setLocationStr(e.target.value)}
+          onKeyDown={handleKeyDown}
         />
-        <button className="absolute inset-y-2 right-2 px-6 bg-mosque hover:bg-mosque/90 text-white font-medium rounded-lg transition-colors flex items-center justify-center shadow-lg shadow-mosque/20">
+        <button 
+          onClick={handleSearch}
+          className="absolute inset-y-2 right-2 px-6 bg-mosque hover:bg-mosque/90 text-white font-medium rounded-lg transition-colors flex items-center justify-center shadow-lg shadow-mosque/20"
+        >
           Search
         </button>
       </div>
 
       <div className="flex items-center justify-center gap-3 overflow-x-auto hide-scroll py-2 px-4 -mx-4">
-        <button className="whitespace-nowrap px-5 py-2 rounded-full bg-nordic-dark text-white text-sm font-medium shadow-lg shadow-nordic-dark/10 transition-transform hover:-translate-y-0.5">
+        <button onClick={() => handleTypeSelect('All')} className={typeClasses('All')}>
           All
         </button>
-        <button className="whitespace-nowrap px-5 py-2 rounded-full bg-white border border-nordic-dark/5 text-nordic-muted hover:text-nordic-dark hover:border-mosque/50 text-sm font-medium transition-all hover:bg-mosque/5">
+        <button onClick={() => handleTypeSelect('House')} className={typeClasses('House')}>
           House
         </button>
-        <button className="whitespace-nowrap px-5 py-2 rounded-full bg-white border border-nordic-dark/5 text-nordic-muted hover:text-nordic-dark hover:border-mosque/50 text-sm font-medium transition-all hover:bg-mosque/5">
+        <button onClick={() => handleTypeSelect('Apartment')} className={typeClasses('Apartment')}>
           Apartment
         </button>
-        <button className="whitespace-nowrap px-5 py-2 rounded-full bg-white border border-nordic-dark/5 text-nordic-muted hover:text-nordic-dark hover:border-mosque/50 text-sm font-medium transition-all hover:bg-mosque/5">
+        <button onClick={() => handleTypeSelect('Villa')} className={typeClasses('Villa')}>
           Villa
         </button>
-        <button className="whitespace-nowrap px-5 py-2 rounded-full bg-white border border-nordic-dark/5 text-nordic-muted hover:text-nordic-dark hover:border-mosque/50 text-sm font-medium transition-all hover:bg-mosque/5">
+        <button onClick={() => handleTypeSelect('Penthouse')} className={typeClasses('Penthouse')}>
           Penthouse
         </button>
         <div className="w-px h-6 bg-nordic-dark/10 mx-2"></div>
-        <button className="whitespace-nowrap flex items-center gap-1 px-4 py-2 rounded-full text-nordic-dark font-medium text-sm hover:bg-black/5 transition-colors">
+        <button 
+          onClick={() => setIsFiltersOpen(true)}
+          className="whitespace-nowrap flex items-center gap-1 px-4 py-2 rounded-full text-nordic-dark font-medium text-sm hover:bg-black/5 transition-colors"
+        >
           <span className="material-icons text-base">tune</span> Filters
         </button>
       </div>
+
+      <FiltersModal 
+        isOpen={isFiltersOpen} 
+        onClose={() => setIsFiltersOpen(false)} 
+      />
     </div>
   );
 }

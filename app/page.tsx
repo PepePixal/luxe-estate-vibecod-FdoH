@@ -1,5 +1,4 @@
 import { Suspense } from 'react';
-import NavBar from './components/ui/NavBar';
 import SearchBar from './components/ui/SearchBar';
 import FeaturedPropertyCard from './components/properties/FeaturedPropertyCard';
 import PropertyCard from './components/properties/PropertyCard';
@@ -7,21 +6,37 @@ import Pagination from './components/ui/Pagination';
 import { getFeaturedProperties, getMarketProperties } from './lib/properties';
 
 interface HomeProps {
-  searchParams: Promise<{ page?: string }>;
+  searchParams: Promise<{ 
+    page?: string;
+    location?: string;
+    minPrice?: string;
+    maxPrice?: string;
+    type?: string;
+    bedrooms?: string;
+    bathrooms?: string;
+  }>;
 }
 
 export default async function Home({ searchParams }: HomeProps) {
   const params = await searchParams;
   const currentPage = Math.max(1, parseInt(params.page ?? '1', 10) || 1);
 
+  const filters = {
+    location: params.location,
+    minPrice: params.minPrice ? parseInt(params.minPrice, 10) : undefined,
+    maxPrice: params.maxPrice ? parseInt(params.maxPrice, 10) : undefined,
+    type: params.type,
+    bedrooms: params.bedrooms ? parseInt(params.bedrooms, 10) : undefined,
+    bathrooms: params.bathrooms ? parseInt(params.bathrooms, 10) : undefined,
+  };
+
   const [featured, market] = await Promise.all([
     getFeaturedProperties(),
-    getMarketProperties(currentPage),
+    getMarketProperties(currentPage, filters),
   ]);
 
   return (
     <>
-      <NavBar />
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
         <section className="py-12 md:py-16">
           <SearchBar />

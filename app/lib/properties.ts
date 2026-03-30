@@ -48,15 +48,35 @@ export type PaginatedProperties = {
   currentPage: number;
 };
 
+export type PropertyFilters = {
+  location?: string;
+  minPrice?: number;
+  maxPrice?: number;
+  type?: string;
+  bedrooms?: number;
+  bathrooms?: number;
+};
+
 /** Fetch market properties (non-featured) with server-side pagination. */
-export async function getMarketProperties(page: number = 1): Promise<PaginatedProperties> {
+export async function getMarketProperties(page: number = 1, filters?: PropertyFilters): Promise<PaginatedProperties> {
   const from = (page - 1) * PAGE_SIZE;
   const to = from + PAGE_SIZE - 1;
 
-  const { data, error, count } = await supabase
+  let query = supabase
     .from('properties')
     .select('*', { count: 'exact' })
-    .eq('is_featured', false)
+    .eq('is_featured', false);
+
+  if (filters) {
+    if (filters.location) query = query.ilike('location', `%${filters.location}%`);
+    if (filters.minPrice) query = query.gte('price', filters.minPrice);
+    if (filters.maxPrice) query = query.lte('price', filters.maxPrice);
+    if (filters.type && filters.type !== 'All' && filters.type !== 'Any Type') query = query.eq('type', filters.type);
+    if (filters.bedrooms) query = query.gte('bedrooms', filters.bedrooms);
+    if (filters.bathrooms) query = query.gte('bathrooms', filters.bathrooms);
+  }
+
+  const { data, error, count } = await query
     .order('created_at', { ascending: true })
     .range(from, to);
 
