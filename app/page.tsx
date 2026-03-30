@@ -30,8 +30,17 @@ export default async function Home({ searchParams }: HomeProps) {
     bathrooms: params.bathrooms ? parseInt(params.bathrooms, 10) : undefined,
   };
 
+  const hasActiveFilters = Boolean(
+    filters.location ||
+    filters.minPrice ||
+    filters.maxPrice ||
+    (filters.type && filters.type !== 'All' && filters.type !== 'Any Type') ||
+    filters.bedrooms ||
+    filters.bathrooms
+  );
+
   const [featured, market] = await Promise.all([
-    getFeaturedProperties(),
+    hasActiveFilters ? Promise.resolve([]) : getFeaturedProperties(),
     getMarketProperties(currentPage, filters),
   ]);
 
@@ -42,22 +51,24 @@ export default async function Home({ searchParams }: HomeProps) {
           <SearchBar />
         </section>
 
-        <section className="mb-16">
-          <div className="flex items-end justify-between mb-8">
-            <div>
-              <h2 className="text-2xl font-light text-nordic-dark">Featured Collections</h2>
-              <p className="text-nordic-muted mt-1 text-sm">Curated properties for the discerning eye.</p>
+        {!hasActiveFilters && featured.length > 0 && (
+          <section className="mb-16">
+            <div className="flex items-end justify-between mb-8">
+              <div>
+                <h2 className="text-2xl font-light text-nordic-dark">Featured Collections</h2>
+                <p className="text-nordic-muted mt-1 text-sm">Curated properties for the discerning eye.</p>
+              </div>
+              <a className="hidden sm:flex items-center gap-1 text-sm font-medium text-mosque hover:opacity-70 transition-opacity" href="#">
+                View all <span className="material-icons text-sm">arrow_forward</span>
+              </a>
             </div>
-            <a className="hidden sm:flex items-center gap-1 text-sm font-medium text-mosque hover:opacity-70 transition-opacity" href="#">
-              View all <span className="material-icons text-sm">arrow_forward</span>
-            </a>
-          </div>
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            {featured.map(property => (
-              <FeaturedPropertyCard key={property.id} property={property} />
-            ))}
-          </div>
-        </section>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              {featured.map(property => (
+                <FeaturedPropertyCard key={property.id} property={property} />
+              ))}
+            </div>
+          </section>
+        )}
 
         <section>
           <div className="flex items-end justify-between mb-8">
