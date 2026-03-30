@@ -1,0 +1,24 @@
+# Tareas de Implementación: Detalles de Propiedad
+
+- [x] **1. Migración de Base de Datos (Supabase)**
+  - [x] Añadir columnas: `images` (text[]), `slug` (text), `latitude` (numeric), `longitude` (numeric).
+  - [x] Volcar datos de `image_url` a `images` array.
+  - [x] Generar slugs únicos basados en los títulos.
+  - [x] Añadir latitud/longitud por defecto a las filas existentes.
+  - [x] Eliminar columna `image_url`.
+  - [x] Marcar `slug` como unique.
+- [x] **2. Actualización del Modelo de Datos**
+  - [x] `app/lib/supabase.ts`: Actualizar interfaces (`images`, `slug`, `latitude`, `longitude`).
+  - [x] `app/lib/properties.ts`: Actualizar el mapeo de `DbProperty` a `Property` e implementar `getPropertyBySlug`.
+  - [x] `app/lib/mockData.ts`: Refactorizar el mock data con el nuevo formato.
+- [x] **3. Corrección de Componentes Existentes**
+  - [x] Buscar y modificar el código que actualmente usa `imageUrl` (cambiarlo a `images[0]`).
+  - [x] Actualizar los enlaces de las tarjetas para que dirijan a `/property/[slug]`.
+- [x] **4. Instalación de Dependencias**
+  - [x] `npm install leaflet react-leaflet`
+  - [x] `npm install -D @types/leaflet`
+- [x] **5. Implementación de Pantallas y Componentes Nuevos**
+  - [x] `app/components/ui/LeafletMap.tsx`: Componente de Leaflet cargado dinámicamente (`ssr: false`).
+  - [x] `app/property/[slug]/page.tsx`: Pantalla de detalles según el HTML de diseño proporcionado.
+- [x] **6. Verificación**
+  - [x] Compilar y probar flujos de navegación.

@@ -12,7 +12,10 @@ export type Property = {
   bedrooms: number;
   bathrooms: number;
   area: number;
-  imageUrl: string;
+  images: string[];
+  slug: string;
+  latitude: number;
+  longitude: number;
   isFeatured: boolean;
   isNewArrival: boolean;
   forRent: boolean;
@@ -28,7 +31,10 @@ function mapProperty(row: DbProperty): Property {
     bedrooms: row.bedrooms,
     bathrooms: row.bathrooms,
     area: row.area,
-    imageUrl: row.image_url,
+    images: row.images,
+    slug: row.slug,
+    latitude: row.latitude,
+    longitude: row.longitude,
     isFeatured: row.is_featured,
     isNewArrival: row.is_new_arrival,
     forRent: row.for_rent,
@@ -84,4 +90,22 @@ export async function getFeaturedProperties(): Promise<Property[]> {
   }
 
   return (data as DbProperty[]).map(mapProperty);
+}
+
+/** Fetch a single property by its slug. */
+export async function getPropertyBySlug(slug: string): Promise<Property | null> {
+  const { data, error } = await supabase
+    .from('properties')
+    .select('*')
+    .eq('slug', slug)
+    .single();
+
+  if (error || !data) {
+    if (error && error.code !== 'PGRST116') { // PGRST116 is code for "no rows returned" in single()
+      console.error(`Error fetching property by slug ${slug}:`, error);
+    }
+    return null;
+  }
+
+  return mapProperty(data as DbProperty);
 }

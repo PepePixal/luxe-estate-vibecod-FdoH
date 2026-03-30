@@ -15,7 +15,10 @@ export type DbProperty = {
   bedrooms: number;
   bathrooms: number;
   area: number;
-  image_url: string;
+  images: string[];
+  slug: string;
+  latitude: number;
+  longitude: number;
   is_featured: boolean;
   is_new_arrival: boolean;
   for_rent: boolean;
