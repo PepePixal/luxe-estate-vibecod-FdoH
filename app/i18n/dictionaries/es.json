@@ -1,0 +1,91 @@
+{
+  "nav": {
+    "buy": "Comprar",
+    "rent": "Alquilar",
+    "sell": "Vender",
+    "savedHomes": "Favoritos"
+  },
+  "currency": {
+    "symbol": "€",
+    "position": "after"
+  },
+  "search": {
+    "titlePrefix": "Encuentra tu ",
+    "titleHighlight": "santuario",
+    "titleSuffix": ".",
+    "placeholder": "Buscar por ciudad, barrio o dirección...",
+    "button": "Buscar",
+    "types": {
+      "All": "Todos",
+      "House": "Casa",
+      "Apartment": "Apartamento",
+      "Villa": "Villa",
+      "Penthouse": "Ático"
+    },
+    "filters": "Filtros"
+  },
+  "home": {
+    "featured": "Colecciones Destacadas",
+    "featuredSub": "Propiedades selectas para el ojo exigente.",
+    "viewAll": "Ver todo",
+    "newInMarket": "Novedades en el Mercado",
+    "newInMarketSub": "Nuevas oportunidades añadidas esta semana.",
+    "all": "Todos",
+    "buy": "Venta",
+    "rent": "Alquiler"
+  },
+  "filters": {
+    "priceRange": "Rango de Precio",
+    "minPrice": "Precio Mín",
+    "maxPrice": "Precio Máx",
+    "propertyType": "Tipo de Propiedad",
+    "allTypes": "Todos los tipos",
+    "bedrooms": "Dormitorios",
+    "bathrooms": "Baños",
+    "any": "Cant.",
+    "apply": "Aplicar Filtros",
+    "clear": "Limpiar Todo"
+  },
+  "property": {
+    "beds": "Dorm.",
+    "baths": "Baños",
+    "sqft": "m²",
+    "new": "Nuevo",
+    "featured": "Destacado",
+    "viewProperty": "Ver Propiedad",
+    "topRatedAgent": "Agente Destacado",
+    "scheduleVisit": "Programar Visita",
+    "contactAgent": "Contactar Agente",
+    "features": "Características",
+    "squareMeters": "Metros Cuadrados",
+    "garage": "Garaje",
+    "about": "Sobre esta propiedad",
+    "readMore": "Leer más",
+    "amenities": "Comodidades",
+    "estimatedPayment": "Pago Estimado",
+    "startingFrom": "Desde",
+    "withDown": "con 20% de entrada",
+    "calculateMortgage": "Calcular Hipoteca",
+    "amenityList": {
+      "smartHome": "Sistema de hogar inteligente",
+      "pool": "Piscina",
+      "heating": "Calefacción y aire central",
+      "ev": "Carga para vehículo eléctrico",
+      "gym": "Gimnasio privado",
+      "wine": "Bodega"
+    },
+    "descriptionPara1": "Experimenta el lujo moderno en {location}. Esta propiedad de tipo {type} es impresionante y está totalmente equipada para un estilo de vida superior, permitiendo una abundancia de luz natural en los interiores.",
+    "descriptionPara2": "Construida integrando a la perfección las áreas interiores y exteriores, esta propiedad es perfecta para los entusiastas culinarios y para crear tu santuario de relajación.",
+    "viewAllPhotos": "Ver todas las fotos"
+  },
+  "footer": {
+    "rights": "© 2026 LuxeEstate Inc. Todos los derechos reservados."
+  },
+  "pagination": {
+    "prev": "Anterior",
+    "next": "Siguiente",
+    "page": "Página",
+    "of": "de",
+    "properties": "propiedades"
+  }
+}

@@ -1,12 +1,14 @@
 import React from 'react';
 import Link from 'next/link';
 import { type Property } from '../../lib/properties';
+import type { Dictionary } from '../../i18n';
 
 interface Props {
   property: Property;
+  dictionary: Dictionary;
 }
 
-export default function FeaturedPropertyCard({ property }: Props) {
+export default function FeaturedPropertyCard({ property, dictionary }: Props) {
   return (
     <Link href={`/property/${property.slug}`} className="block">
       <div className="group relative rounded-xl overflow-hidden shadow-soft bg-white cursor-pointer">
@@ -18,12 +20,12 @@ export default function FeaturedPropertyCard({ property }: Props) {
           />
         {property.isFeatured && (
           <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider text-nordic-dark">
-            Exclusive
+            {dictionary.property.featured}
           </div>
         )}
         {property.isNewArrival && (
           <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider text-nordic-dark">
-            New Arrival
+            {dictionary.property.new}
           </div>
         )}
         <button className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/90 backdrop-blur-sm flex items-center justify-center text-nordic-dark hover:bg-mosque hover:text-white transition-all">
@@ -42,18 +44,20 @@ export default function FeaturedPropertyCard({ property }: Props) {
             </p>
           </div>
           <span className="text-xl font-semibold text-mosque">
-            ${property.price.toLocaleString()}
+            {dictionary.currency.position === 'before' && dictionary.currency.symbol}
+            {property.price.toLocaleString()}
+            {dictionary.currency.position === 'after' && ` ${dictionary.currency.symbol}`}
           </span>
         </div>
         <div className="flex items-center gap-6 mt-6 pt-6 border-t border-nordic-dark/5">
           <div className="flex items-center gap-2 text-nordic-muted text-sm">
-            <span className="material-icons text-lg">king_bed</span> {property.bedrooms} Beds
+            <span className="material-icons text-lg">king_bed</span> {property.bedrooms} {dictionary.property.beds}
           </div>
           <div className="flex items-center gap-2 text-nordic-muted text-sm">
-            <span className="material-icons text-lg">bathtub</span> {property.bathrooms} Baths
+            <span className="material-icons text-lg">bathtub</span> {property.bathrooms} {dictionary.property.baths}
           </div>
           <div className="flex items-center gap-2 text-nordic-muted text-sm">
-            <span className="material-icons text-lg">square_foot</span> {property.area} m²
+            <span className="material-icons text-lg">square_foot</span> {property.area} {dictionary.property.sqft}
           </div>
         </div>
       </div>

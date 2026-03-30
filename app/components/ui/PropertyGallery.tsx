@@ -2,15 +2,17 @@
 
 import React, { useState } from 'react';
 import Image from 'next/image';
+import type { Dictionary } from '../../i18n';
 
 interface PropertyGalleryProps {
   images: string[];
   title: string;
   isFeatured: boolean;
   isNewArrival: boolean;
+  dictionary: Dictionary;
 }
 
-export default function PropertyGallery({ images, title, isFeatured, isNewArrival }: PropertyGalleryProps) {
+export default function PropertyGallery({ images, title, isFeatured, isNewArrival, dictionary }: PropertyGalleryProps) {
   const defaultMainImage = images && images.length > 0 ? images[0] : 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80';
   
   const thumbnails = Array(4).fill(defaultMainImage).map((defaultImg, index) => {
@@ -32,15 +34,15 @@ export default function PropertyGallery({ images, title, isFeatured, isNewArriva
         />
         <div className="absolute top-4 left-4 flex gap-2">
           {isFeatured && (
-            <span className="bg-mosque text-white text-xs font-medium px-3 py-1.5 rounded-full uppercase tracking-wider shadow-sm">Premium</span>
+            <span className="bg-mosque text-white text-xs font-medium px-3 py-1.5 rounded-full uppercase tracking-wider shadow-sm">{dictionary.property.featured}</span>
           )}
           {isNewArrival && (
-            <span className="bg-white/90 backdrop-blur text-nordic text-xs font-medium px-3 py-1.5 rounded-full uppercase tracking-wider shadow-sm">New</span>
+            <span className="bg-white/90 backdrop-blur text-nordic text-xs font-medium px-3 py-1.5 rounded-full uppercase tracking-wider shadow-sm">{dictionary.property.new}</span>
           )}
         </div>
         <button className="absolute bottom-4 right-4 bg-white/90 hover:bg-white text-nordic px-4 py-2 rounded-lg text-sm font-medium shadow-lg backdrop-blur transition-all flex items-center gap-2">
           <span className="material-icons text-sm">grid_view</span>
-          View All Photos
+          {dictionary.property.viewAllPhotos}
         </button>
       </div>
       

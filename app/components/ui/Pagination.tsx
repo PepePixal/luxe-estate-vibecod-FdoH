@@ -1,6 +1,7 @@
 'use client';
 
 import { useRouter, useSearchParams } from 'next/navigation';
+import { useTranslation } from '../../i18n/I18nContext';
 
 interface PaginationProps {
   currentPage: number;
@@ -11,6 +12,7 @@ interface PaginationProps {
 export default function Pagination({ currentPage, totalPages, totalCount }: PaginationProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const { dictionary } = useTranslation();
 
   if (totalPages <= 1) return null;
 
@@ -31,13 +33,13 @@ export default function Pagination({ currentPage, totalPages, totalCount }: Pagi
         className="flex items-center gap-2 px-5 py-2.5 rounded-lg border border-nordic-dark/10 bg-white text-nordic-dark text-sm font-medium transition-all hover:border-mosque hover:text-mosque hover:shadow-md disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:border-nordic-dark/10 disabled:hover:text-nordic-dark disabled:hover:shadow-none"
       >
         <span className="material-icons text-sm">arrow_back</span>
-        Previous
+        {dictionary.pagination.prev}
       </button>
 
       <span className="text-sm text-nordic-muted">
-        Page <span className="font-semibold text-nordic-dark">{currentPage}</span> of{' '}
+        {dictionary.pagination.page} <span className="font-semibold text-nordic-dark">{currentPage}</span> {dictionary.pagination.of}{' '}
         <span className="font-semibold text-nordic-dark">{totalPages}</span>
-        <span className="hidden sm:inline"> &mdash; {totalCount} properties</span>
+        <span className="hidden sm:inline"> &mdash; {totalCount} {dictionary.pagination.properties}</span>
       </span>
 
       <button
@@ -45,7 +47,7 @@ export default function Pagination({ currentPage, totalPages, totalCount }: Pagi
         disabled={!hasNext}
         className="flex items-center gap-2 px-5 py-2.5 rounded-lg border border-nordic-dark/10 bg-white text-nordic-dark text-sm font-medium transition-all hover:border-mosque hover:text-mosque hover:shadow-md disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:border-nordic-dark/10 disabled:hover:text-nordic-dark disabled:hover:shadow-none"
       >
-        Next
+        {dictionary.pagination.next}
         <span className="material-icons text-sm">arrow_forward</span>
       </button>
     </div>

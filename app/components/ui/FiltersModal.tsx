@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
+import { useTranslation } from '../../i18n/I18nContext';
 
 interface FiltersModalProps {
   isOpen: boolean;
@@ -11,6 +12,7 @@ interface FiltersModalProps {
 export default function FiltersModal({ isOpen, onClose }: FiltersModalProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const { dictionary } = useTranslation();
 
   const [location, setLocation] = useState('');
   const [minPrice, setMinPrice] = useState('');
@@ -71,7 +73,7 @@ export default function FiltersModal({ isOpen, onClose }: FiltersModalProps) {
         
         {/* Header */}
         <header className="px-8 py-6 border-b border-gray-100 flex justify-between items-center bg-white sticky top-0 z-30">
-          <h1 className="text-2xl font-semibold tracking-tight text-gray-900">Filters</h1>
+          <h1 className="text-2xl font-semibold tracking-tight text-gray-900">{dictionary.search.filters}</h1>
           <button 
             onClick={onClose}
             className="p-2 rounded-full hover:bg-gray-100 transition-colors text-gray-500"
@@ -89,7 +91,7 @@ export default function FiltersModal({ isOpen, onClose }: FiltersModalProps) {
               <span className="material-icons absolute left-4 top-3.5 text-gray-400 group-focus-within:text-mosque transition-colors">location_on</span>
               <input 
                 className="w-full pl-12 pr-4 py-3 bg-gray-50 border-0 rounded-lg text-gray-900 placeholder-gray-400 focus:ring-2 focus:ring-mosque focus:bg-white transition-all shadow-sm" 
-                placeholder="City, neighborhood, or address" 
+                placeholder={dictionary.search.placeholder} 
                 type="text" 
                 value={location}
                 onChange={(e) => setLocation(e.target.value)}
@@ -100,14 +102,14 @@ export default function FiltersModal({ isOpen, onClose }: FiltersModalProps) {
           {/* Section 2: Price Range */}
           <section>
             <div className="flex justify-between items-end mb-4">
-              <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wider">Price Range</label>
+              <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wider">{dictionary.filters.priceRange}</label>
             </div>
             
             <div className="grid grid-cols-2 gap-4">
               <div className="bg-gray-50 p-3 rounded-lg border border-transparent focus-within:border-mosque/30 transition-colors">
-                <label className="block text-[10px] text-gray-500 uppercase font-medium mb-1">Min Price</label>
+                <label className="block text-[10px] text-gray-500 uppercase font-medium mb-1">{dictionary.filters.minPrice}</label>
                 <div className="flex items-center">
-                  <span className="text-gray-400 mr-1">$</span>
+                  {dictionary.currency.position === 'before' && <span className="text-gray-400 mr-1">{dictionary.currency.symbol}</span>}
                   <input 
                     className="w-full bg-transparent border-0 p-0 text-gray-900 font-medium focus:ring-0 text-sm" 
                     type="number" 
@@ -115,19 +117,21 @@ export default function FiltersModal({ isOpen, onClose }: FiltersModalProps) {
                     value={minPrice}
                     onChange={(e) => setMinPrice(e.target.value)}
                   />
+                  {dictionary.currency.position === 'after' && <span className="text-gray-400 ml-1">{dictionary.currency.symbol}</span>}
                 </div>
               </div>
               <div className="bg-gray-50 p-3 rounded-lg border border-transparent focus-within:border-mosque/30 transition-colors">
-                <label className="block text-[10px] text-gray-500 uppercase font-medium mb-1">Max Price</label>
+                <label className="block text-[10px] text-gray-500 uppercase font-medium mb-1">{dictionary.filters.maxPrice}</label>
                 <div className="flex items-center">
-                  <span className="text-gray-400 mr-1">$</span>
+                  {dictionary.currency.position === 'before' && <span className="text-gray-400 mr-1">{dictionary.currency.symbol}</span>}
                   <input 
                     className="w-full bg-transparent border-0 p-0 text-gray-900 font-medium focus:ring-0 text-sm" 
                     type="number" 
-                    placeholder="Any"
+                    placeholder={dictionary.filters.any}
                     value={maxPrice}
                     onChange={(e) => setMaxPrice(e.target.value)}
                   />
+                  {dictionary.currency.position === 'after' && <span className="text-gray-400 ml-1">{dictionary.currency.symbol}</span>}
                 </div>
               </div>
             </div>
@@ -136,18 +140,18 @@ export default function FiltersModal({ isOpen, onClose }: FiltersModalProps) {
           {/* Section 3: Property Details */}
           <section className="grid grid-cols-1 md:grid-cols-2 gap-8">
             <div className="space-y-3">
-              <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wider">Property Type</label>
+              <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wider">{dictionary.filters.propertyType}</label>
               <div className="relative">
                 <select 
                   className="w-full bg-gray-50 border-0 rounded-lg py-3 pl-4 pr-10 text-gray-900 appearance-none focus:ring-2 focus:ring-mosque cursor-pointer"
                   value={type}
                   onChange={(e) => setType(e.target.value)}
                 >
-                  <option>Any Type</option>
-                  <option>House</option>
-                  <option>Apartment</option>
-                  <option>Villa</option>
-                  <option>Penthouse</option>
+                  <option value="Any Type">{dictionary.filters.allTypes}</option>
+                  <option value="House">{dictionary.search.types.House}</option>
+                  <option value="Apartment">{dictionary.search.types.Apartment}</option>
+                  <option value="Villa">{dictionary.search.types.Villa}</option>
+                  <option value="Penthouse">{dictionary.search.types.Penthouse}</option>
                 </select>
                 <span className="material-icons absolute right-3 top-3 text-gray-400 pointer-events-none">expand_more</span>
               </div>
@@ -155,7 +159,7 @@ export default function FiltersModal({ isOpen, onClose }: FiltersModalProps) {
 
             <div className="space-y-4">
               <div className="flex justify-between items-center">
-                <span className="text-sm font-medium text-gray-900">Bedrooms</span>
+                <span className="text-sm font-medium text-gray-900">{dictionary.filters.bedrooms}</span>
                 <div className="flex items-center space-x-3 bg-gray-50 rounded-full p-1">
                   <button 
                     onClick={() => setBedrooms(Math.max(0, bedrooms - 1))}
@@ -163,7 +167,7 @@ export default function FiltersModal({ isOpen, onClose }: FiltersModalProps) {
                   >
                     <span className="material-icons text-base">remove</span>
                   </button>
-                  <span className="text-sm font-semibold w-6 text-center">{bedrooms > 0 ? `${bedrooms}+` : 'Any'}</span>
+                  <span className="text-sm font-semibold w-6 text-center">{bedrooms > 0 ? `${bedrooms}+` : dictionary.filters.any}</span>
                   <button 
                     onClick={() => setBedrooms(bedrooms + 1)}
                     className="w-8 h-8 rounded-full bg-white shadow-sm flex items-center justify-center text-mosque hover:bg-mosque hover:text-white transition-colors"
@@ -174,7 +178,7 @@ export default function FiltersModal({ isOpen, onClose }: FiltersModalProps) {
               </div>
 
               <div className="flex justify-between items-center">
-                <span className="text-sm font-medium text-gray-900">Bathrooms</span>
+                <span className="text-sm font-medium text-gray-900">{dictionary.filters.bathrooms}</span>
                 <div className="flex items-center space-x-3 bg-gray-50 rounded-full p-1">
                   <button 
                     onClick={() => setBathrooms(Math.max(0, bathrooms - 1))}
@@ -182,7 +186,7 @@ export default function FiltersModal({ isOpen, onClose }: FiltersModalProps) {
                   >
                     <span className="material-icons text-base">remove</span>
                   </button>
-                  <span className="text-sm font-semibold w-6 text-center">{bathrooms > 0 ? `${bathrooms}+` : 'Any'}</span>
+                  <span className="text-sm font-semibold w-6 text-center">{bathrooms > 0 ? `${bathrooms}+` : dictionary.filters.any}</span>
                   <button 
                     onClick={() => setBathrooms(bathrooms + 1)}
                     className="w-8 h-8 rounded-full bg-white shadow-sm flex items-center justify-center text-mosque hover:bg-mosque hover:text-white transition-colors"
@@ -197,13 +201,13 @@ export default function FiltersModal({ isOpen, onClose }: FiltersModalProps) {
           {/* Section 4: Amenities (Visual Only for now) */}
           <section className="opacity-50 pointer-events-none">
             <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-4">
-              Amenities &amp; Features (Coming Soon)
+              {dictionary.property.amenities} {/* Coming soon conceptually but can just say amenities */}
             </label>
             <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
               <label className="cursor-pointer group relative">
                 <input className="peer sr-only" type="checkbox" disabled />
                 <div className="h-full px-4 py-3 rounded-lg border border-gray-200 bg-white text-gray-600 text-sm flex items-center justify-center gap-2">
-                  <span className="material-icons text-lg">pool</span> Swimming Pool
+                  <span className="material-icons text-lg">pool</span> {dictionary.property.amenityList.pool}
                 </div>
               </label>
               <label className="cursor-pointer group relative">
@@ -222,13 +226,13 @@ export default function FiltersModal({ isOpen, onClose }: FiltersModalProps) {
             onClick={handleClear}
             className="text-sm font-medium text-gray-500 hover:text-gray-900 transition-colors underline decoration-gray-300 underline-offset-4"
           >
-            Clear all filters
+            {dictionary.filters.clear}
           </button>
           <button 
             onClick={handleApply}
             className="bg-mosque hover:bg-mosque/90 text-white px-8 py-3 rounded-lg font-medium shadow-lg shadow-mosque/30 transition-all hover:shadow-mosque/40 flex items-center gap-2 transform active:scale-95"
           >
-            Apply Filters
+            {dictionary.filters.apply}
             <span className="material-icons text-sm">arrow_forward</span>
           </button>
         </footer>

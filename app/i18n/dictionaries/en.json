@@ -1,0 +1,91 @@
+{
+  "nav": {
+    "buy": "Buy",
+    "rent": "Rent",
+    "sell": "Sell",
+    "savedHomes": "Saved Homes"
+  },
+  "currency": {
+    "symbol": "$",
+    "position": "before"
+  },
+  "search": {
+    "titlePrefix": "Find your ",
+    "titleHighlight": "sanctuary",
+    "titleSuffix": ".",
+    "placeholder": "Search by city, neighborhood, or address...",
+    "button": "Search",
+    "types": {
+      "All": "All",
+      "House": "House",
+      "Apartment": "Apartment",
+      "Villa": "Villa",
+      "Penthouse": "Penthouse"
+    },
+    "filters": "Filters"
+  },
+  "home": {
+    "featured": "Featured Collections",
+    "featuredSub": "Curated properties for the discerning eye.",
+    "viewAll": "View all",
+    "newInMarket": "New in Market",
+    "newInMarketSub": "Fresh opportunities added this week.",
+    "all": "All",
+    "buy": "Buy",
+    "rent": "Rent"
+  },
+  "filters": {
+    "priceRange": "Price Range",
+    "minPrice": "Min Price",
+    "maxPrice": "Max Price",
+    "propertyType": "Property Type",
+    "allTypes": "All Types",
+    "bedrooms": "Bedrooms",
+    "bathrooms": "Bathrooms",
+    "any": "Any",
+    "apply": "Apply Filters",
+    "clear": "Clear All"
+  },
+  "property": {
+    "beds": "Beds",
+    "baths": "Baths",
+    "sqft": "sqft",
+    "new": "New",
+    "featured": "Featured",
+    "viewProperty": "View Property",
+    "topRatedAgent": "Top Rated Agent",
+    "scheduleVisit": "Schedule Visit",
+    "contactAgent": "Contact Agent",
+    "features": "Property Features",
+    "squareMeters": "Square Meters",
+    "garage": "Garage",
+    "about": "About this home",
+    "readMore": "Read more",
+    "amenities": "Amenities",
+    "estimatedPayment": "Estimated Payment",
+    "startingFrom": "Starting from",
+    "withDown": "with 20% down",
+    "calculateMortgage": "Calculate Mortgage",
+    "amenityList": {
+      "smartHome": "Smart Home System",
+      "pool": "Swimming Pool",
+      "heating": "Central Heating & Cooling",
+      "ev": "Electric Vehicle Charging",
+      "gym": "Private Gym",
+      "wine": "Wine Cellar"
+    },
+    "descriptionPara1": "Experience modern luxury in {location}. This architecturally stunning {type} is fully equipped for a superior lifestyle, allowing an abundance of natural light in the interiors.",
+    "descriptionPara2": "Built seamlessly integrating indoor and outdoor areas, this property is perfect for culinary enthusiasts and for creating your sanctuary of relaxation.",
+    "viewAllPhotos": "View All Photos"
+  },
+  "footer": {
+    "rights": "© 2026 LuxeEstate Inc. All rights reserved."
+  },
+  "pagination": {
+    "prev": "Previous",
+    "next": "Next",
+    "page": "Page",
+    "of": "of",
+    "properties": "properties"
+  }
+}

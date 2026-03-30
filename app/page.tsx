@@ -4,6 +4,8 @@ import FeaturedPropertyCard from './components/properties/FeaturedPropertyCard';
 import PropertyCard from './components/properties/PropertyCard';
 import Pagination from './components/ui/Pagination';
 import { getFeaturedProperties, getMarketProperties } from './lib/properties';
+import { cookies } from 'next/headers';
+import { getDictionary, Locale } from './i18n';
 
 interface HomeProps {
   searchParams: Promise<{ 
@@ -20,6 +22,10 @@ interface HomeProps {
 export default async function Home({ searchParams }: HomeProps) {
   const params = await searchParams;
   const currentPage = Math.max(1, parseInt(params.page ?? '1', 10) || 1);
+  
+  const cookieStore = await cookies();
+  const locale = (cookieStore.get("NEXT_LOCALE")?.value || "es") as Locale;
+  const dictionary = getDictionary(locale);
 
   const filters = {
     location: params.location,
@@ -55,16 +61,16 @@ export default async function Home({ searchParams }: HomeProps) {
           <section className="mb-16">
             <div className="flex items-end justify-between mb-8">
               <div>
-                <h2 className="text-2xl font-light text-nordic-dark">Featured Collections</h2>
-                <p className="text-nordic-muted mt-1 text-sm">Curated properties for the discerning eye.</p>
+                <h2 className="text-2xl font-light text-nordic-dark">{dictionary.home.featured}</h2>
+                <p className="text-nordic-muted mt-1 text-sm">{dictionary.home.featuredSub}</p>
               </div>
               <a className="hidden sm:flex items-center gap-1 text-sm font-medium text-mosque hover:opacity-70 transition-opacity" href="#">
-                View all <span className="material-icons text-sm">arrow_forward</span>
+                {dictionary.home.viewAll} <span className="material-icons text-sm">arrow_forward</span>
               </a>
             </div>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
               {featured.map(property => (
-                <FeaturedPropertyCard key={property.id} property={property} />
+                <FeaturedPropertyCard key={property.id} property={property} dictionary={dictionary} />
               ))}
             </div>
           </section>
@@ -73,19 +79,19 @@ export default async function Home({ searchParams }: HomeProps) {
         <section>
           <div className="flex items-end justify-between mb-8">
             <div>
-              <h2 className="text-2xl font-light text-nordic-dark">New in Market</h2>
-              <p className="text-nordic-muted mt-1 text-sm">Fresh opportunities added this week.</p>
+              <h2 className="text-2xl font-light text-nordic-dark">{dictionary.home.newInMarket}</h2>
+              <p className="text-nordic-muted mt-1 text-sm">{dictionary.home.newInMarketSub}</p>
             </div>
             <div className="hidden md:flex bg-white p-1 rounded-lg">
-              <button className="px-4 py-1.5 rounded-md text-sm font-medium bg-nordic-dark text-white shadow-sm">All</button>
-              <button className="px-4 py-1.5 rounded-md text-sm font-medium text-nordic-muted hover:text-nordic-dark">Buy</button>
-              <button className="px-4 py-1.5 rounded-md text-sm font-medium text-nordic-muted hover:text-nordic-dark">Rent</button>
+              <button className="px-4 py-1.5 rounded-md text-sm font-medium bg-nordic-dark text-white shadow-sm">{dictionary.home.all}</button>
+              <button className="px-4 py-1.5 rounded-md text-sm font-medium text-nordic-muted hover:text-nordic-dark">{dictionary.home.buy}</button>
+              <button className="px-4 py-1.5 rounded-md text-sm font-medium text-nordic-muted hover:text-nordic-dark">{dictionary.home.rent}</button>
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
             {market.properties.map(property => (
-              <PropertyCard key={property.id} property={property} />
+              <PropertyCard key={property.id} property={property} dictionary={dictionary} />
             ))}
           </div>
 
@@ -101,3 +107,4 @@ export default async function Home({ searchParams }: HomeProps) {
     </>
   );
 }
+

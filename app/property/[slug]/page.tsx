@@ -6,14 +6,21 @@ import Link from 'next/link';
 import { Metadata } from 'next';
 import DynamicMap from '@/app/components/ui/DynamicMap';
 import PropertyGallery from '@/app/components/ui/PropertyGallery';
+import { cookies } from 'next/headers';
+import { getDictionary, Locale } from '@/app/i18n';
 
 export async function generateMetadata(props: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const params = await props.params;
   const property = await getPropertyBySlug(params.slug);
   if (!property) return { title: 'Property Not Found' };
+
+  const cookieStore = await cookies();
+  const locale = (cookieStore.get("NEXT_LOCALE")?.value || "es") as Locale;
+  const dictionary = getDictionary(locale);
+
   return {
     title: `${property.title} | LuxeEstate`,
-    description: `Buy ${property.title} in ${property.location} for $${property.price.toLocaleString()}`
+    description: `Buy ${property.title} in ${property.location} for ${dictionary.currency.position === 'before' ? dictionary.currency.symbol : ''}${property.price.toLocaleString()}${dictionary.currency.position === 'after' ? ` ${dictionary.currency.symbol}` : ''}`
   };
 }
 
@@ -25,6 +32,15 @@ export default async function PropertyDetailsPage(props: { params: Promise<{ slu
     notFound();
   }
 
+  const cookieStore = await cookies();
+  const locale = (cookieStore.get("NEXT_LOCALE")?.value || "es") as Locale;
+  const dictionary = getDictionary(locale);
+
+  // Dynamic description with translation
+  const localizedDescription1 = dictionary.property.descriptionPara1
+    .replace('{location}', property.location)
+    .replace('{type}', property.type.toLowerCase());
+  const localizedDescription2 = dictionary.property.descriptionPara2;
 
   return (
     <>
@@ -35,13 +51,18 @@ export default async function PropertyDetailsPage(props: { params: Promise<{ slu
             title={property.title} 
             isFeatured={property.isFeatured} 
             isNewArrival={property.isNewArrival} 
+            dictionary={dictionary}
           />
           
           <div className="lg:col-span-4 relative">
             <div className="sticky top-28 space-y-6">
               <div className="bg-white p-6 rounded-xl shadow-sm border border-mosque/5">
                 <div className="mb-4">
-                  <h1 className="text-4xl font-display font-light text-nordic mb-2">${property.price.toLocaleString()}</h1>
+                  <h1 className="text-4xl font-display font-light text-nordic mb-2">
+                    {dictionary.currency.position === 'before' && dictionary.currency.symbol}
+                    {property.price.toLocaleString()}
+                    {dictionary.currency.position === 'after' && ` ${dictionary.currency.symbol}`}
+                  </h1>
                   <p className="text-nordic/60 font-medium flex items-center gap-1">
                     <span className="material-icons text-mosque text-sm">location_on</span>
                     {property.location}
@@ -58,7 +79,7 @@ export default async function PropertyDetailsPage(props: { params: Promise<{ slu
                     <h3 className="font-semibold text-nordic">Sarah Jenkins</h3>
                     <div className="flex items-center gap-1 text-xs text-mosque font-medium">
                       <span className="material-icons text-[14px]">star</span>
-                      <span>Top Rated Agent</span>
+                      <span>{dictionary.property.topRatedAgent}</span>
                     </div>
                   </div>
                   <div className="ml-auto flex gap-2">
@@ -74,11 +95,11 @@ export default async function PropertyDetailsPage(props: { params: Promise<{ slu
                 <div className="space-y-3">
                   <button className="w-full bg-mosque hover:bg-primary-hover text-white py-4 px-6 rounded-lg font-medium transition-all shadow-lg shadow-mosque/20 flex items-center justify-center gap-2 group">
                     <span className="material-icons text-xl group-hover:scale-110 transition-transform">calendar_today</span>
-                    Schedule Visit
+                    {dictionary.property.scheduleVisit}
                   </button>
                   <button className="w-full bg-transparent border border-nordic/10 hover:border-mosque text-nordic/80 hover:text-mosque py-4 px-6 rounded-lg font-medium transition-all flex items-center justify-center gap-2">
                     <span className="material-icons text-xl">mail_outline</span>
-                    Contact Agent
+                    {dictionary.property.contactAgent}
                   </button>
                 </div>
               </div>
@@ -95,75 +116,69 @@ export default async function PropertyDetailsPage(props: { params: Promise<{ slu
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-8">
           <div className="lg:col-span-8 lg:row-start-2 -mt-8 space-y-8">
             <div className="bg-white p-8 rounded-xl shadow-sm border border-mosque/5">
-              <h2 className="text-lg font-semibold mb-6 text-nordic">Property Features</h2>
+              <h2 className="text-lg font-semibold mb-6 text-nordic">{dictionary.property.features}</h2>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
                 <div className="flex flex-col items-center justify-center p-4 bg-mosque/5 rounded-lg border border-mosque/10">
                   <span className="material-icons text-mosque text-2xl mb-2">square_foot</span>
                   <span className="text-xl font-bold text-nordic">{property.area}</span>
-                  <span className="text-xs uppercase tracking-wider text-nordic/50">Square Meters</span>
+                  <span className="text-xs uppercase tracking-wider text-nordic/50">{dictionary.property.squareMeters}</span>
                 </div>
                 <div className="flex flex-col items-center justify-center p-4 bg-mosque/5 rounded-lg border border-mosque/10">
                   <span className="material-icons text-mosque text-2xl mb-2">bed</span>
                   <span className="text-xl font-bold text-nordic">{property.bedrooms}</span>
-                  <span className="text-xs uppercase tracking-wider text-nordic/50">Bedrooms</span>
+                  <span className="text-xs uppercase tracking-wider text-nordic/50">{dictionary.filters.bedrooms}</span>
                 </div>
                 <div className="flex flex-col items-center justify-center p-4 bg-mosque/5 rounded-lg border border-mosque/10">
                   <span className="material-icons text-mosque text-2xl mb-2">shower</span>
                   <span className="text-xl font-bold text-nordic">{property.bathrooms}</span>
-                  <span className="text-xs uppercase tracking-wider text-nordic/50">Bathrooms</span>
+                  <span className="text-xs uppercase tracking-wider text-nordic/50">{dictionary.filters.bathrooms}</span>
                 </div>
                 <div className="flex flex-col items-center justify-center p-4 bg-mosque/5 rounded-lg border border-mosque/10">
                   <span className="material-icons text-mosque text-2xl mb-2">directions_car</span>
                   <span className="text-xl font-bold text-nordic">2</span>
-                  <span className="text-xs uppercase tracking-wider text-nordic/50">Garage</span>
+                  <span className="text-xs uppercase tracking-wider text-nordic/50">{dictionary.property.garage}</span>
                 </div>
               </div>
             </div>
             
             <div className="bg-white p-8 rounded-xl shadow-sm border border-mosque/5">
-              <h2 className="text-lg font-semibold mb-4 text-nordic">About this home</h2>
+              <h2 className="text-lg font-semibold mb-4 text-nordic">{dictionary.property.about}</h2>
               <div className="prose prose-slate max-w-none text-nordic/70 leading-relaxed">
-                <p className="mb-4">
-                  Experience modern luxury in {property.location}. This architecturally stunning {property.type.toLowerCase()} 
-                  is fully equipped for a superior lifestyle, allowing an abundance of natural light in the interiors.
-                </p>
-                <p>
-                  Built seamlessly integrating indoor and outdoor areas, this property is perfect for culinary enthusiasts
-                  and for creating your sanctuary of relaxation.
-                </p>
+                <p className="mb-4">{localizedDescription1}</p>
+                <p>{localizedDescription2}</p>
               </div>
               <button className="mt-4 text-mosque font-semibold text-sm flex items-center gap-1 hover:gap-2 transition-all cursor-pointer">
-                Read more
+                {dictionary.property.readMore}
                 <span className="material-icons text-sm">arrow_forward</span>
               </button>
             </div>
             
             <div className="bg-white p-8 rounded-xl shadow-sm border border-mosque/5">
-              <h2 className="text-lg font-semibold mb-6 text-nordic">Amenities</h2>
+              <h2 className="text-lg font-semibold mb-6 text-nordic">{dictionary.property.amenities}</h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-4 gap-x-8">
                 <div className="flex items-center gap-3 text-nordic/70">
                   <span className="material-icons text-mosque/60 text-sm">check_circle</span>
-                  <span>Smart Home System</span>
+                  <span>{dictionary.property.amenityList.smartHome}</span>
                 </div>
                 <div className="flex items-center gap-3 text-nordic/70">
                   <span className="material-icons text-mosque/60 text-sm">check_circle</span>
-                  <span>Swimming Pool</span>
+                  <span>{dictionary.property.amenityList.pool}</span>
                 </div>
                 <div className="flex items-center gap-3 text-nordic/70">
                   <span className="material-icons text-mosque/60 text-sm">check_circle</span>
-                  <span>Central Heating &amp; Cooling</span>
+                  <span>{dictionary.property.amenityList.heating}</span>
                 </div>
                 <div className="flex items-center gap-3 text-nordic/70">
                   <span className="material-icons text-mosque/60 text-sm">check_circle</span>
-                  <span>Electric Vehicle Charging</span>
+                  <span>{dictionary.property.amenityList.ev}</span>
                 </div>
                 <div className="flex items-center gap-3 text-nordic/70">
                   <span className="material-icons text-mosque/60 text-sm">check_circle</span>
-                  <span>Private Gym</span>
+                  <span>{dictionary.property.amenityList.gym}</span>
                 </div>
                 <div className="flex items-center gap-3 text-nordic/70">
                   <span className="material-icons text-mosque/60 text-sm">check_circle</span>
-                  <span>Wine Cellar</span>
+                  <span>{dictionary.property.amenityList.wine}</span>
                 </div>
               </div>
             </div>
@@ -174,12 +189,21 @@ export default async function PropertyDetailsPage(props: { params: Promise<{ slu
                   <span className="material-icons">calculate</span>
                 </div>
                 <div>
-                  <h3 className="font-semibold text-nordic">Estimated Payment</h3>
-                  <p className="text-sm text-nordic/60">Starting from <strong className="text-mosque">$5,430/mo</strong> with 20% down</p>
+                  <h3 className="font-semibold text-nordic">{dictionary.property.estimatedPayment}</h3>
+                  <p className="text-sm text-nordic/60">
+                    {dictionary.property.startingFrom}{' '}
+                    <strong className="text-mosque">
+                      {dictionary.currency.position === 'before' && dictionary.currency.symbol}
+                      5,430
+                      {dictionary.currency.position === 'after' && ` ${dictionary.currency.symbol}`}
+                      /mo
+                    </strong>{' '}
+                    {dictionary.property.withDown}
+                  </p>
                 </div>
               </div>
               <button className="whitespace-nowrap px-4 py-2 bg-white border border-nordic/10 rounded-lg text-sm font-semibold hover:border-mosque transition-colors text-nordic cursor-pointer">
-                Calculate Mortgage
+                {dictionary.property.calculateMortgage}
               </button>
             </div>
           </div>
@@ -189,12 +213,12 @@ export default async function PropertyDetailsPage(props: { params: Promise<{ slu
       <footer className="bg-white border-t border-slate-200 mt-12 py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
           <div className="text-sm text-nordic/50">
-            © 2026 LuxeEstate Inc. All rights reserved.
+            {dictionary.footer.rights}
           </div>
           <div className="flex gap-6">
             <a className="text-nordic/40 hover:text-mosque transition-colors" href="#">
               <span className="sr-only">Facebook</span>
-              <svg className="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"></path></svg>
+              <svg className="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"></path></svg>
             </a>
             <a className="text-nordic/40 hover:text-mosque transition-colors" href="#">
               <span className="sr-only">Twitter</span>
@@ -206,3 +230,4 @@ export default async function PropertyDetailsPage(props: { params: Promise<{ slu
     </>
   );
 }
+

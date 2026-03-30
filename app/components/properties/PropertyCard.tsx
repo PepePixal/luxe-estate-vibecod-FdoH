@@ -1,12 +1,14 @@
 import React from 'react';
 import Link from 'next/link';
 import { type Property } from '../../lib/properties';
+import type { Dictionary } from '../../i18n';
 
 interface Props {
   property: Property;
+  dictionary: Dictionary;
 }
 
-export default function PropertyCard({ property }: Props) {
+export default function PropertyCard({ property, dictionary }: Props) {
   return (
     <Link href={`/property/${property.slug}`} className="block h-full">
       <article className="bg-white rounded-xl overflow-hidden shadow-card hover:shadow-soft transition-all duration-300 group cursor-pointer h-full flex flex-col">
@@ -24,13 +26,15 @@ export default function PropertyCard({ property }: Props) {
             property.forRent ? 'bg-mosque/90' : 'bg-nordic-dark/90'
           }`}
         >
-          {property.forRent ? 'FOR RENT' : 'FOR SALE'}
+          {property.forRent ? dictionary.home.rent.toUpperCase() : dictionary.home.buy.toUpperCase()}
         </div>
       </div>
       <div className="p-4 flex flex-col flex-grow">
         <div className="flex justify-between items-baseline mb-2">
           <h3 className="font-bold text-lg text-nordic-dark">
-            ${property.price.toLocaleString()}
+            {dictionary.currency.position === 'before' && dictionary.currency.symbol}
+            {property.price.toLocaleString()}
+            {dictionary.currency.position === 'after' && ` ${dictionary.currency.symbol}`}
             {property.forRent && <span className="text-sm font-normal text-nordic-muted">/mo</span>}
           </h3>
         </div>
@@ -46,7 +50,7 @@ export default function PropertyCard({ property }: Props) {
             <span className="material-icons text-sm text-mosque/80">bathtub</span> {property.bathrooms}
           </div>
           <div className="flex items-center gap-1 text-nordic-muted text-xs">
-            <span className="material-icons text-sm text-mosque/80">square_foot</span> {property.area}m²
+            <span className="material-icons text-sm text-mosque/80">square_foot</span> {property.area}{dictionary.property.sqft}
           </div>
         </div>
       </div>
