@@ -16,7 +16,7 @@ export default function PropertyCard({ property }: Props) {
             className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
             src={property.images[0]}
           />
-        <button className="absolute top-3 right-3 p-2 bg-white/90 rounded-full hover:bg-mosque hover:text-white transition-colors text-nordic-dark">
+        <button className="absolute top-3 right-3 w-10 h-10 bg-white/90 rounded-full hover:bg-mosque hover:text-white transition-colors text-nordic-dark flex items-center justify-center">
           <span className="material-icons text-lg">favorite_border</span>
         </button>
         <div 
