@@ -3,7 +3,9 @@
     "buy": "Comprar",
     "rent": "Alquilar",
     "sell": "Vender",
-    "savedHomes": "Favoritos"
+    "savedHomes": "Favoritos",
+    "login": "Iniciar Sesión",
+    "logout": "Cerrar Sesión"
   },
   "currency": {
     "symbol": "€",
@@ -87,5 +89,16 @@
     "page": "Página",
     "of": "de",
     "properties": "propiedades"
+  },
+  "auth": {
+    "title": "Bienvenido a LuxeEstate",
+    "subtitle": "Descubre propiedades exclusivas en todo el mundo.",
+    "continueGoogle": "Continuar con Google",
+    "continueGithub": "Continuar con GitHub",
+    "noAccount": "¿No tienes cuenta?",
+    "signup": "Regístrate",
+    "privacy": "Política de Privacidad",
+    "terms": "Términos de Servicio",
+    "help": "Centro de Ayuda"
   }
 }
