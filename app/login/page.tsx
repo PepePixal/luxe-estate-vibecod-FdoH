@@ -37,7 +37,7 @@ export default function LoginPage() {
         <div className="absolute -bottom-24 -left-24 w-80 h-80 bg-primary/10 rounded-full blur-3xl"></div>
       </div>
       <main className="w-full max-w-md z-10">
-        <div className="text-center mb-10">
+        <div className="text-center mb-5">
           <Link href="/" className="inline-flex items-center justify-center w-14 h-14 bg-primary rounded-xl mb-6 shadow-soft text-white hover:opacity-90 transition-opacity">
             <span className="material-icons text-3xl">apartment</span>
           </Link>
@@ -46,7 +46,7 @@ export default function LoginPage() {
         </div>
         <div className="bg-surface dark:bg-[#152e2a] rounded-2xl shadow-soft p-8 sm:p-10 border border-white/50 dark:border-primary/20 backdrop-blur-sm">
           <div className="space-y-4">
-            <button 
+            <button
               onClick={handleGoogleSignIn}
               className="group w-full flex items-center justify-center gap-3 bg-white dark:bg-[#1a3833] border border-gray-100 dark:border-primary/30 rounded-lg p-3.5 text-nordic dark:text-white font-medium transition-all duration-300 hover:shadow-soft-hover hover:-translate-y-0.5 relative overflow-hidden"
             >
@@ -59,7 +59,7 @@ export default function LoginPage() {
               </svg>
               <span className="relative z-10">{dictionary.auth?.continueGoogle || "Continue with Google"}</span>
             </button>
-            <button 
+            <button
               onClick={handleGitHubSignIn}
               className="group w-full flex items-center justify-center gap-3 bg-white dark:bg-[#1a3833] border border-gray-100 dark:border-primary/30 rounded-lg p-3.5 text-nordic dark:text-white font-medium transition-all duration-300 hover:shadow-soft-hover hover:-translate-y-0.5 relative overflow-hidden"
             >
