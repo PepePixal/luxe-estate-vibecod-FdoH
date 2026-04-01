@@ -51,8 +51,8 @@ export default async function AdminUsersPage({
                 className="block w-full pl-10 pr-3 py-2.5 border-none rounded-lg bg-white text-nordic shadow-sm placeholder-nordic/30 focus:ring-2 focus:ring-primary focus:bg-white transition-all text-sm"
               />
             </div>
-            <button className="inline-flex items-center justify-center px-4 py-2.5 border border-primary text-sm font-medium rounded-lg text-primary bg-transparent hover:bg-primary/5 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary transition-colors whitespace-nowrap">
-              <span className="material-icons text-lg mr-2">add</span>
+            <button className="bg-primary hover:bg-primary/90 text-white px-5 py-2.5 rounded-lg text-sm font-medium shadow-md shadow-primary/20 transition-all transform hover:-translate-y-0.5 inline-flex items-center gap-2 whitespace-nowrap">
+              <span className="material-icons text-base">add</span>
               {dictionary.admin.users.addUser}
             </button>
           </div>

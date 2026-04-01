@@ -164,7 +164,7 @@
       "title": "Directorio de Usuarios",
       "subtitle": "Gestiona el acceso y los roles de usuario para tus propiedades.",
       "searchPlaceholder": "Buscar por nombre, email...",
-      "addUser": "Añadir Usuario",
+      "addUser": "Añadir Nuevo Usuario",
       "tabs": {
         "all": "Todos los Usuarios",
         "agents": "Agentes",

@@ -164,7 +164,7 @@
       "title": "User Directory",
       "subtitle": "Manage user access and roles for your properties.",
       "searchPlaceholder": "Search by name, email...",
-      "addUser": "Add User",
+      "addUser": "Add New User",
       "tabs": {
         "all": "All Users",
         "agents": "Agents",
