@@ -2,14 +2,16 @@
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { useRouter, usePathname } from 'next/navigation';
 import { useTranslation } from '../../i18n/I18nContext';
 import { supabase } from '../../lib/supabase';
 import type { Locale } from '../../i18n';
 
 export default function NavBar() {
   const router = useRouter();
+  const pathname = usePathname();
   const { dictionary, locale } = useTranslation();
+
   const [user, setUser] = useState<any>(null);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
 
@@ -24,6 +26,12 @@ export default function NavBar() {
 
     return () => subscription.unsubscribe();
   }, []);
+
+  // Do not render global NavBar on admin pages
+  // Note: This check must happen after all hooks to comply with React rules
+  if (pathname.startsWith('/admin')) {
+    return null;
+  }
 
   const handleSignOut = async () => {
     await supabase.auth.signOut();
