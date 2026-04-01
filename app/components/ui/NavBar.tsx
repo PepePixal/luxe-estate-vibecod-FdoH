@@ -13,19 +13,54 @@ export default function NavBar() {
   const { dictionary, locale } = useTranslation();
 
   const [user, setUser] = useState<any>(null);
+  const [role, setRole] = useState<string>('');
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
 
+  const fetchRole = async (userId: string) => {
+    try {
+      const { data } = await supabase
+        .from('user_roles')
+        .select('role')
+        .eq('id', userId)
+        .single();
+      if (data) setRole(data.role);
+    } catch (e) {
+      // Ignorar errores de red temporales
+    }
+  };
+
   useEffect(() => {
+    let isMounted = true;
+
     supabase.auth.getSession().then(({ data: { session } }) => {
+      if (!isMounted) return;
       setUser(session?.user ?? null);
+      if (session?.user) fetchRole(session.user.id);
     });
 
     const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+      if (!isMounted) return;
       setUser(session?.user ?? null);
+      if (session?.user) {
+        fetchRole(session.user.id);
+      } else {
+        setRole('');
+      }
     });
 
-    return () => subscription.unsubscribe();
+    return () => {
+      isMounted = false;
+      subscription.unsubscribe();
+    };
   }, []);
+
+  const toggleDropdown = () => {
+    const nextState = !isDropdownOpen;
+    setIsDropdownOpen(nextState);
+    if (nextState && user && !role) {
+      fetchRole(user.id);
+    }
+  };
 
   // Do not render global NavBar on admin pages
   // Note: This check must happen after all hooks to comply with React rules
@@ -34,8 +69,15 @@ export default function NavBar() {
   }
 
   const handleSignOut = async () => {
-    await supabase.auth.signOut();
     setIsDropdownOpen(false);
+    setUser(null);
+    setRole('');
+    try {
+      await supabase.auth.signOut();
+      router.refresh();
+    } catch (error) {
+      console.error('Error signing out:', error);
+    }
   };
 
   const handleLanguageChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
@@ -72,13 +114,22 @@ export default function NavBar() {
             {user ? (
               <div className="relative">
                 <button 
-                  onClick={() => setIsDropdownOpen(!isDropdownOpen)}
+                  onClick={toggleDropdown}
                   className="w-9 h-9 rounded-full bg-gray-200 overflow-hidden ring-2 ring-transparent hover:ring-mosque transition-all ml-2"
                 >
                   <img alt="Profile" className="w-full h-full object-cover" referrerPolicy="no-referrer" src={user.user_metadata?.avatar_url || "https://lh3.googleusercontent.com/aida-public/AB6AXuCAWhQZ663Bd08kmzjbOPmUk4UIxYooNONShMEFXLR-DtmVi6Oz-TiaY77SPwFk7g0OobkeZEOMvt6v29mSOD0Xm2g95WbBG3ZjWXmiABOUwGU0LOySRfVDo-JTXQ0-gtwjWxbmue0qDm91m-zEOEZwAW6iRFB1qC1bAU-wkjxm67Sbztq8w7srHkFT9bVEC86qG-FzhOBTomhAurNRmx9l8Yfqabk328NfdKuVLckgCdaPsNFE3yN65MeoRi05GA_gXIMwG4YDIeA"} />
                 </button>
                 {isDropdownOpen && (
                   <div className="absolute right-0 mt-2 w-32 bg-white rounded-md shadow-lg py-1 border border-gray-100 z-50">
+                    {role === 'admin' && (
+                      <Link 
+                        href="/admin"
+                        className="block w-full text-left px-4 py-2 text-sm text-nordic-dark hover:bg-gray-50"
+                        onClick={() => setIsDropdownOpen(false)}
+                      >
+                        Administrar
+                      </Link>
+                    )}
                     <button 
                       onClick={handleSignOut}
                       className="block w-full text-left px-4 py-2 text-sm text-nordic-dark hover:bg-gray-50"
