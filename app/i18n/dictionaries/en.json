@@ -5,7 +5,8 @@
     "sell": "Sell",
     "savedHomes": "Saved Homes",
     "login": "Log In",
-    "logout": "Log Out"
+    "logout": "Log Out",
+    "admin": "Manage"
   },
   "currency": {
     "symbol": "$",
@@ -100,5 +101,101 @@
     "privacy": "Privacy Policy",
     "terms": "Terms of Service",
     "help": "Help Center"
+  },
+  "admin": {
+    "navbar": {
+      "dashboard": "Dashboard",
+      "properties": "Properties",
+      "users": "Users",
+      "administrator": "Administrator"
+    },
+    "dashboard": {
+      "title": "Admin Dashboard",
+      "welcome": "Welcome back. Here's what's happening with LuxeEstate today.",
+      "stats": {
+        "totalProperties": "Total Properties",
+        "activeUsers": "Active Users",
+        "systemHealth": "System Health",
+        "optimal": "Optimal"
+      },
+      "quickActions": {
+        "title": "Quick Actions",
+        "addProperty": "Add New Property",
+        "manageRoles": "Manage User Roles"
+      },
+      "systemLogs": {
+        "title": "System Logs",
+        "dbSync": "Database connection synchronized",
+        "permissionsUpdate": "Permissions updated for property editors",
+        "justNow": "Just now",
+        "hoursAgo": "{count} hours ago"
+      },
+      "footer": "© 2026 LuxeEstate Real Estate. Admin Panel."
+    },
+    "properties": {
+      "title": "My Properties",
+      "subtitle": "Manage your portfolio and track performance.",
+      "filter": "Filter",
+      "addNew": "Add New Property",
+      "stats": {
+        "totalListings": "Total Listings",
+        "activeProperties": "Active Properties",
+        "pendingSale": "Pending Sale"
+      },
+      "table": {
+        "details": "Property Details",
+        "price": "Price",
+        "status": "Status",
+        "actions": "Actions",
+        "monthly": "Monthly",
+        "forSale": "For Sale",
+        "active": "Active",
+        "edit": "Edit",
+        "delete": "Delete"
+      },
+      "pagination": {
+        "showing": "Showing",
+        "to": "to",
+        "of": "of",
+        "results": "results"
+      }
+    },
+    "users": {
+      "title": "User Directory",
+      "subtitle": "Manage user access and roles for your properties.",
+      "searchPlaceholder": "Search by name, email...",
+      "addUser": "Add User",
+      "tabs": {
+        "all": "All Users",
+        "agents": "Agents",
+        "brokers": "Brokers",
+        "admins": "Admins"
+      },
+      "table": {
+        "details": "User Details",
+        "roleStatus": "Role & Status",
+        "performance": "Performance",
+        "actions": "Actions"
+      },
+      "pagination": {
+        "showing": "Showing",
+        "to": "to",
+        "of": "of",
+        "users": "users"
+      },
+      "userCard": {
+        "administrator": "Administrator",
+        "broker": "Broker",
+        "agent": "Agent",
+        "user": "User",
+        "viewer": "Viewer",
+        "active": "Active",
+        "inactive": "Inactive",
+        "registered": "Registered",
+        "changeRole": "Change Role",
+        "updating": "Updating...",
+        "restrictAccess": "Restrict Access"
+      }
+    }
   }
 }

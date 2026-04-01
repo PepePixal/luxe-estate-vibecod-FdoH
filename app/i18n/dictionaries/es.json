@@ -5,7 +5,8 @@
     "sell": "Vender",
     "savedHomes": "Favoritos",
     "login": "Iniciar Sesión",
-    "logout": "Cerrar Sesión"
+    "logout": "Cerrar Sesión",
+    "admin": "Administrar"
   },
   "currency": {
     "symbol": "€",
@@ -100,5 +101,101 @@
     "privacy": "Política de Privacidad",
     "terms": "Términos de Servicio",
     "help": "Centro de Ayuda"
+  },
+  "admin": {
+    "navbar": {
+      "dashboard": "Panel de Control",
+      "properties": "Propiedades",
+      "users": "Usuarios",
+      "administrator": "Administrador"
+    },
+    "dashboard": {
+      "title": "Panel de Administración",
+      "welcome": "Bienvenido de nuevo. Esto es lo que está pasando en LuxeEstate hoy.",
+      "stats": {
+        "totalProperties": "Propiedades Totales",
+        "activeUsers": "Usuarios Activos",
+        "systemHealth": "Estado del Sistema",
+        "optimal": "Óptimo"
+      },
+      "quickActions": {
+        "title": "Acciones Rápidas",
+        "addProperty": "Añadir Nueva Propiedad",
+        "manageRoles": "Gestionar Roles de Usuario"
+      },
+      "systemLogs": {
+        "title": "Logs del Sistema",
+        "dbSync": "Conexión de base de datos sincronizada",
+        "permissionsUpdate": "Permisos actualizados para editores de propiedades",
+        "justNow": "Ahora mismo",
+        "hoursAgo": "hace {count} horas"
+      },
+      "footer": "© 2026 LuxeEstate Real Estate. Panel de Administración."
+    },
+    "properties": {
+      "title": "Mis Propiedades",
+      "subtitle": "Gestiona tu portafolio y sigue el rendimiento.",
+      "filter": "Filtrar",
+      "addNew": "Añadir Nueva Propiedad",
+      "stats": {
+        "totalListings": "Listados Totales",
+        "activeProperties": "Propiedades Activas",
+        "pendingSale": "Venta Pendiente"
+      },
+      "table": {
+        "details": "Detalles de la Propiedad",
+        "price": "Precio",
+        "status": "Estado",
+        "actions": "Acciones",
+        "monthly": "Mensual",
+        "forSale": "En Venta",
+        "active": "Activa",
+        "edit": "Editar",
+        "delete": "Eliminar"
+      },
+      "pagination": {
+        "showing": "Mostrando",
+        "to": "a",
+        "of": "de",
+        "results": "resultados"
+      }
+    },
+    "users": {
+      "title": "Directorio de Usuarios",
+      "subtitle": "Gestiona el acceso y los roles de usuario para tus propiedades.",
+      "searchPlaceholder": "Buscar por nombre, email...",
+      "addUser": "Añadir Usuario",
+      "tabs": {
+        "all": "Todos los Usuarios",
+        "agents": "Agentes",
+        "brokers": "Brokers",
+        "admins": "Admins"
+      },
+      "table": {
+        "details": "Detalles del Usuario",
+        "roleStatus": "Rol y Estado",
+        "performance": "Rendimiento",
+        "actions": "Acciones"
+      },
+      "pagination": {
+        "showing": "Mostrando",
+        "to": "a",
+        "of": "de",
+        "users": "usuarios"
+      },
+      "userCard": {
+        "administrator": "Administrador",
+        "broker": "Broker",
+        "agent": "Agente",
+        "user": "Usuario",
+        "viewer": "Visor",
+        "active": "Activo",
+        "inactive": "Inactivo",
+        "registered": "Registrado",
+        "changeRole": "Cambiar Rol",
+        "updating": "Actualizando...",
+        "restrictAccess": "Restringir Acceso"
+      }
+    }
   }
 }

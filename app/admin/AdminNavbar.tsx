@@ -5,9 +5,11 @@ import Link from'next/link';
 import { usePathname } from'next/navigation';
 import { supabase } from'../lib/supabase';
 import Image from'next/image';
+import { useTranslation } from'../i18n/I18nContext';
 
 export default function AdminNavbar() {
  const pathname = usePathname();
+ const { dictionary } = useTranslation();
  const [user, setUser] = useState<any>(null);
  const [role, setRole] = useState<string>('');
 
@@ -49,9 +51,9 @@ export default function AdminNavbar() {
  }, []);
 
  const navItems = [
- { label:'Dashboard', href:'/admin'},
- { label:'Properties', href:'/admin/properties'},
- { label:'Users', href:'/admin/users'},
+ { label: dictionary.admin.navbar.dashboard, href: '/admin' },
+ { label: dictionary.admin.navbar.properties, href: '/admin/properties' },
+ { label: dictionary.admin.navbar.users, href: '/admin/users' },
  ];
 
  const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -100,7 +102,7 @@ export default function AdminNavbar() {
  {user?.email ||'...'}
  </span>
  <span className="text-[11px] font-medium text-nordic/60 leading-tight">
- {role ? capitalize(role ==='admin'?'Administrator': role) :'...'}
+ {role ? (role === 'admin' ? dictionary.admin.navbar.administrator : capitalize(role)) : '...'}
  </span>
  </div>
  <div className="h-9 w-9 rounded-full bg-gray-200 overflow-hidden ring-2 ring-white relative">

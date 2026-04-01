@@ -127,7 +127,7 @@ export default function NavBar() {
  className="block w-full text-left px-4 py-2 text-sm text-nordic-dark hover:bg-gray-50"
  onClick={() => setIsDropdownOpen(false)}
  >
- Administrar
+ {dictionary.nav.admin}
  </Link>
  )}
  <button 
