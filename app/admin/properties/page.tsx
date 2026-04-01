@@ -3,43 +3,35 @@ import { createClient } from '../../lib/supabase/server';
 import Image from 'next/image';
 import { cookies } from 'next/headers';
 import { getDictionary, Locale } from '../../i18n';
+import Pagination from '../../components/ui/Pagination';
 
-export default async function AdminPropertiesPage() {
+export default async function AdminPropertiesPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ page?: string }>;
+}) {
   const supabase = await createClient();
   const cookieStore = await cookies();
   const locale = (cookieStore.get("NEXT_LOCALE")?.value || "es") as Locale;
   const dictionary = getDictionary(locale);
-  const { data: properties } = await supabase.from('properties').select('*');
+  
+  const params = await searchParams;
+  const currentPage = Number(params.page) || 1;
+  const pageSize = 10;
+  const from = (currentPage - 1) * pageSize;
+  const to = from + pageSize - 1;
+
+  const { data: properties, count } = await supabase
+    .from('properties')
+    .select('*', { count: 'exact' })
+    .order('created_at', { ascending: false })
+    .range(from, to);
+
+  const totalCount = count || 0;
+  const totalPages = Math.ceil(totalCount / pageSize);
 
   // Fallback properties from HTML if none in DB
-  const displayProperties = properties?.length ? properties : [
-    {
-      id: '1',
-      title: 'The Nordic Villa',
-      location: '12 Willow Creek Ln, Copenhagen',
-      price: 1250000,
-      images: ['https://lh3.googleusercontent.com/aida-public/AB6AXuAk2ZSdNOQ0gAXqtE2fb8NByvZ3XDhK1eHyPrIVVzkKRxP--gmwVUs_dFtYH7ySMZBDJ9dUfLhxw1HqhJRxo0T5qrmKZz1GjWXADnSf4hEPvVDRm0aKTl3gRRF5M9S5wRufLo8fKI5Py_un_8jurvEW2rsKLVZXiOt9hZvHtaEHizJmZZC2ncBfdpPfu9UtyE_aFK_1NSxqRUcAyEWvWqLel7QMCA0_DAS7ch6BAEubDCw3iSjElZ-uF5TUlSkdQudUUhJJJ83mUuI'],
-      bedrooms: 4,
-      bathrooms: 3,
-      area: 2450,
-      for_rent: false,
-      is_featured: false,
-      is_new_arrival: false
-    },
-    {
-      id: '2',
-      title: 'Sunset Apartments',
-      location: '88 Ocean Blvd, Miami',
-      price: 850000,
-      images: ['https://lh3.googleusercontent.com/aida-public/AB6AXuCvjnJzYkn2uSsE2x2CSp6ta_eTDBXO0CZv61SwICEoMCfPe-cXvPfWieOb9hv9CnQctjbT43Fs4LcDrGOwXm4RhUAmZwiePudeFf6wid2-OWTpcQ1jl4SMOfOe_jSsjtjahG_azMWzAEvQ0Lsznu5nzMuAHgSN7A0vJzviwycaZsVzyYS4tVIpC1QprgwkIuolRTTXvY-OhBEuMuxtXQ4MJJH3k3FpWJX07kPgNzSqclGY5HvlrSlEEBoFvh_8Q9-JZTCFF8ipOWU'],
-      bedrooms: 2,
-      bathrooms: 2,
-      area: 1100,
-      for_rent: false,
-      is_featured: false,
-      is_new_arrival: false
-    }
-  ];
+  const displayProperties = properties?.length ? properties : [];
 
   return (
     <div className="flex-grow w-full">
@@ -65,7 +57,7 @@ export default async function AdminPropertiesPage() {
           <div className="bg-white p-5 rounded-xl border border-primary/10 shadow-sm flex items-center justify-between pointer-events-none">
             <div>
               <p className="text-sm font-medium text-gray-500">{dictionary.admin.properties.stats.totalListings}</p>
-              <p className="text-2xl font-bold text-nordic mt-1">{displayProperties.length}</p>
+              <p className="text-2xl font-bold text-nordic mt-1">{totalCount}</p>
             </div>
             <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
               <span className="material-icons">apartment</span>
@@ -74,7 +66,7 @@ export default async function AdminPropertiesPage() {
           <div className="bg-white p-5 rounded-xl border border-primary/10 shadow-sm flex items-center justify-between pointer-events-none">
             <div>
               <p className="text-sm font-medium text-gray-500">{dictionary.admin.properties.stats.activeProperties}</p>
-              <p className="text-2xl font-bold text-nordic mt-1">{displayProperties.length}</p>
+              <p className="text-2xl font-bold text-nordic mt-1">{totalCount}</p>
             </div>
             <div className="h-10 w-10 rounded-full bg-hint-green flex items-center justify-center text-primary">
               <span className="material-icons">check_circle</span>
@@ -102,67 +94,72 @@ export default async function AdminPropertiesPage() {
           </div>
 
           {/* List Items from DB */}
-          {displayProperties.map((property: any) => (
-            <div key={property.id} className="group grid grid-cols-1 md:grid-cols-12 gap-4 px-6 py-5 border-b border-gray-100 hover:bg-background-light transition-colors items-center">
-              <div className="col-span-12 md:col-span-6 flex gap-4 items-center">
-                <div className="relative h-20 w-28 flex-shrink-0 rounded-lg overflow-hidden bg-gray-200">
-                  <Image
-                    src={property.images?.[0] || 'https://lh3.googleusercontent.com/aida-public/AB6AXuAk2ZSdNOQ0gAXqtE2fb8NByvZ3XDhK1eHyPrIVVzkKRxP--gmwVUs_dFtYH7ySMZBDJ9dUfLhxw1HqhJRxo0T5qrmKZz1GjWXADnSf4hEPvVDRm0aKTl3gRRF5M9S5wRufLo8fKI5Py_un_8jurvEW2rsKLVZXiOt9hZvHtaEHizJmZZC2ncBfdpPfu9UtyE_aFK_1NSxqRUcAyEWvWqLel7QMCA0_DAS7ch6BAEubDCw3iSjElZ-uF5TUlSkdQudUUhJJJ83mUuI'}
-                    alt={property.title}
-                    fill
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                </div>
-                <div>
-                  <h3 className="text-lg font-bold text-nordic group-hover:text-primary transition-colors cursor-pointer">{property.title}</h3>
-                  <p className="text-sm text-gray-500">{property.location}</p>
-                  <div className="flex items-center gap-3 mt-1.5 text-xs text-gray-400">
-                    <span className="flex items-center gap-1"><span className="material-icons text-[14px]">bed</span> {property.bedrooms} {dictionary.property.beds}</span>
-                    <span className="w-1 h-1 rounded-full bg-gray-300"></span>
-                    <span className="flex items-center gap-1"><span className="material-icons text-[14px]">bathtub</span> {property.bathrooms} {dictionary.property.baths}</span>
-                    {property.area && (
-                      <>
-                        <span className="w-1 h-1 rounded-full bg-gray-300"></span>
-                        <span>{property.area} {dictionary.property.sqft}</span>
-                      </>
-                    )}
+          {displayProperties.length > 0 ? (
+            displayProperties.map((property: any) => (
+              <div key={property.id} className="group grid grid-cols-1 md:grid-cols-12 gap-4 px-6 py-5 border-b border-gray-100 hover:bg-background-light transition-colors items-center">
+                <div className="col-span-12 md:col-span-6 flex gap-4 items-center">
+                  <div className="relative h-20 w-28 flex-shrink-0 rounded-lg overflow-hidden bg-gray-200">
+                    <Image
+                      src={property.images?.[0] || 'https://lh3.googleusercontent.com/aida-public/AB6AXuAk2ZSdNOQ0gAXqtE2fb8NByvZ3XDhK1eHyPrIVVzkKRxP--gmwVUs_dFtYH7ySMZBDJ9dUfLhxw1HqhJRxo0T5qrmKZz1GjWXADnSf4hEPvVDRm0aKTl3gRRF5M9S5wRufLo8fKI5Py_un_8jurvEW2rsKLVZXiOt9hZvHtaEHizJmZZC2ncBfdpPfu9UtyE_aFK_1NSxqRUcAyEWvWqLel7QMCA0_DAS7ch6BAEubDCw3iSjElZ-uF5TUlSkdQudUUhJJJ83mUuI'}
+                      alt={property.title}
+                      fill
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-bold text-nordic group-hover:text-primary transition-colors cursor-pointer">{property.title}</h3>
+                    <p className="text-sm text-gray-500">{property.location}</p>
+                    <div className="flex items-center gap-3 mt-1.5 text-xs text-gray-400">
+                      <span className="flex items-center gap-1"><span className="material-icons text-[14px]">bed</span> {property.bedrooms} {dictionary.property.beds}</span>
+                      <span className="w-1 h-1 rounded-full bg-gray-300"></span>
+                      <span className="flex items-center gap-1"><span className="material-icons text-[14px]">bathtub</span> {property.bathrooms} {dictionary.property.baths}</span>
+                      {property.area && (
+                        <>
+                          <span className="w-1 h-1 rounded-full bg-gray-300"></span>
+                          <span>{property.area} {dictionary.property.sqft}</span>
+                        </>
+                      )}
+                    </div>
                   </div>
                 </div>
-              </div>
-              <div className="col-span-6 md:col-span-2">
-                <div className="text-base font-semibold text-nordic">
-                  {dictionary.currency.position === 'before' ? dictionary.currency.symbol : ''}
-                  {property.price.toLocaleString()}
-                  {dictionary.currency.position === 'after' ? ` ${dictionary.currency.symbol}` : ''}
+                <div className="col-span-6 md:col-span-2">
+                  <div className="text-base font-semibold text-nordic">
+                    {dictionary.currency.position === 'before' ? dictionary.currency.symbol : ''}
+                    {property.price.toLocaleString()}
+                    {dictionary.currency.position === 'after' ? ` ${dictionary.currency.symbol}` : ''}
+                  </div>
+                  <div className="text-xs text-gray-400">{property.for_rent ? dictionary.admin.properties.table.monthly : dictionary.admin.properties.table.forSale}</div>
                 </div>
-                <div className="text-xs text-gray-400">{property.for_rent ? dictionary.admin.properties.table.monthly : dictionary.admin.properties.table.forSale}</div>
+                <div className="col-span-6 md:col-span-2">
+                  <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-hint-green text-primary border border-primary/10">
+                    <span className="w-1.5 h-1.5 rounded-full bg-primary mr-1.5"></span>
+                    {dictionary.admin.properties.table.active}
+                  </span>
+                </div>
+                <div className="col-span-12 md:col-span-2 flex items-center justify-end gap-2">
+                  <button className="p-2 rounded-lg text-gray-400 hover:text-primary hover:bg-hint-green/30 transition-all">
+                    <span className="material-icons text-xl">edit</span>
+                  </button>
+                  <button className="p-2 rounded-lg text-gray-400 hover:text-red-600 hover:bg-red-50 transition-all">
+                    <span className="material-icons text-xl">delete_outline</span>
+                  </button>
+                </div>
               </div>
-              <div className="col-span-6 md:col-span-2">
-                <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-hint-green text-primary border border-primary/10">
-                  <span className="w-1.5 h-1.5 rounded-full bg-primary mr-1.5"></span>
-                  {dictionary.admin.properties.table.active}
-                </span>
-              </div>
-              <div className="col-span-12 md:col-span-2 flex items-center justify-end gap-2">
-                <button className="p-2 rounded-lg text-gray-400 hover:text-primary hover:bg-hint-green/30 transition-all">
-                  <span className="material-icons text-xl">edit</span>
-                </button>
-                <button className="p-2 rounded-lg text-gray-400 hover:text-red-600 hover:bg-red-50 transition-all">
-                  <span className="material-icons text-xl">delete_outline</span>
-                </button>
-              </div>
+            ))
+          ) : (
+            <div className="px-6 py-10 text-center text-gray-500">
+              No se encontraron propiedades.
             </div>
-          ))}
+          )}
 
           {/* Pagination */}
-          <div className="px-6 py-4 border-t border-gray-100 flex items-center justify-between bg-gray-50/50">
-            <div className="text-sm text-gray-500">
-              {dictionary.admin.properties.pagination.showing} <span className="font-medium text-nordic">1</span> {dictionary.admin.properties.pagination.to} <span className="font-medium text-nordic">{displayProperties.length}</span> {dictionary.admin.properties.pagination.of} <span className="font-medium text-nordic">{displayProperties.length}</span> {dictionary.admin.properties.pagination.results}
-            </div>
-            <div className="flex gap-2">
-              <button disabled className="px-3 py-1 text-sm border border-gray-200 rounded-md text-gray-600 hover:bg-white disabled:opacity-50">{dictionary.pagination.prev}</button>
-              <button disabled className="px-3 py-1 text-sm border border-gray-200 rounded-md text-gray-600 hover:bg-white disabled:opacity-50">{dictionary.pagination.next}</button>
-            </div>
+          <div className="px-6 py-4 border-t border-gray-100 bg-gray-50/50">
+            <Pagination 
+              currentPage={currentPage}
+              totalPages={totalPages}
+              totalCount={totalCount}
+              itemsLabel={dictionary.pagination.properties}
+            />
           </div>
         </div>
       </main>

@@ -3,19 +3,33 @@ import { cookies } from 'next/headers';
 import { createClient } from '../../lib/supabase/server';
 import { UserCard } from './UserCard';
 import { getDictionary, Locale } from '../../i18n';
+import Pagination from '../../components/ui/Pagination';
 
-export default async function AdminUsersPage() {
+export default async function AdminUsersPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ page?: string }>;
+}) {
   const supabase = await createClient();
   const cookieStore = await cookies();
   const locale = (cookieStore.get("NEXT_LOCALE")?.value || "es") as Locale;
   const dictionary = getDictionary(locale);
 
-  // Fetch users ordered by role (admins first, then others)
-  const { data: users } = await supabase
-    .from('user_roles')
-    .select('*')
-    .order('role', { ascending: true }); // 'admin' starts with a, so it goes first usually
+  const params = await searchParams;
+  const currentPage = Number(params.page) || 1;
+  const pageSize = 10;
+  const from = (currentPage - 1) * pageSize;
+  const to = from + pageSize - 1;
 
+  // Fetch users ordered by role (admins first, then others) with pagination
+  const { data: users, count } = await supabase
+    .from('user_roles')
+    .select('*', { count: 'exact' })
+    .order('role', { ascending: true })
+    .range(from, to);
+
+  const totalCount = count || 0;
+  const totalPages = Math.ceil(totalCount / pageSize);
   const safeUsers = users || [];
 
   return (
@@ -51,7 +65,7 @@ export default async function AdminUsersPage() {
         </div>
       </header>
 
-      <main className="flex-grow px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full pb-12 space-y-4">
+      <main className="flex-grow px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full pb-12 space-y-4 font-body">
         {/* Table Headers */}
         <div className="hidden md:grid grid-cols-12 gap-4 px-6 text-xs font-semibold uppercase tracking-wider text-nordic/50 mb-2">
           <div className="col-span-4">{dictionary.admin.users.table.details}</div>
@@ -61,36 +75,31 @@ export default async function AdminUsersPage() {
         </div>
 
         {/* User Items */}
-        {safeUsers.map((u: any) => (
-          <UserCard key={u.id} user={u} />
-        ))}
+        {safeUsers.length > 0 ? (
+          safeUsers.map((u: any) => (
+            <UserCard key={u.id} user={u} />
+          ))
+        ) : (
+          <div className="px-6 py-10 text-center text-gray-500 bg-white rounded-xl border border-nordic/5 shadow-sm">
+            No se encontraron usuarios.
+          </div>
+        )}
+
+        {/* Pagination matching the specific design */}
+        <div className="mt-8 pb-10">
+          <Pagination 
+            currentPage={currentPage}
+            totalPages={totalPages}
+            totalCount={totalCount}
+            itemsLabel={dictionary.admin.users.pagination.users}
+          />
+        </div>
       </main>
 
-      {/* Footer / Pagination matching the specific design */}
+      {/* Footer matching background light */}
       <footer className="mt-auto border-t border-nordic/5 bg-background-light py-6 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto flex items-center justify-between">
-          <div className="hidden sm:flex-1 sm:flex sm:items-center sm:justify-between">
-            <div>
-              <p className="text-sm text-nordic/60">
-                {dictionary.admin.users.pagination.showing} <span className="font-medium text-nordic">1</span> {dictionary.admin.users.pagination.to} <span className="font-medium text-nordic">{safeUsers.length}</span> {dictionary.admin.users.pagination.of} <span className="font-medium text-nordic">{safeUsers.length}</span> {dictionary.admin.users.pagination.users}
-              </p>
-            </div>
-            <div>
-              <nav className="relative z-0 inline-flex rounded-md shadow-none -space-x-px" aria-label="Pagination">
-                <button disabled className="relative inline-flex items-center px-2 py-2 rounded-l-md text-sm font-medium text-nordic/50 disabled:opacity-50 hover:text-primary transition-colors">
-                  <span className="sr-only">{dictionary.pagination.prev}</span>
-                  <span className="material-icons text-xl">chevron_left</span>
-                </button>
-                <button disabled aria-current="page" className="z-10 bg-primary text-white relative inline-flex items-center px-4 py-2 text-sm font-medium rounded-md mx-1 shadow-sm">
-                  1
-                </button>
-                <button disabled className="relative inline-flex items-center px-2 py-2 rounded-r-md text-sm font-medium text-nordic/50 disabled:opacity-50 hover:text-primary transition-colors">
-                  <span className="sr-only">{dictionary.pagination.next}</span>
-                  <span className="material-icons text-xl">chevron_right</span>
-                </button>
-              </nav>
-            </div>
-          </div>
+        <div className="max-w-7xl mx-auto text-center">
+             <p className="text-sm text-nordic/40">© 2026 LuxeEstate Real Estate. Panel de Administración.</p>
         </div>
       </footer>
     </>
