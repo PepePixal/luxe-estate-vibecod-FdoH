@@ -62,7 +62,7 @@ export default async function AdminDashboardPage() {
             >
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm font-medium text-gray-500">{stat.label}</p>
+                  <p className="text-sm font-medium text-gray-900">{stat.label}</p>
                   <p className="text-3xl font-bold text-nordic mt-1 group-hover:text-primary transition-colors">
                     {stat.value}
                   </p>

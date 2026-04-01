@@ -11,19 +11,22 @@ export function UserCard({ user }: { user: any }) {
   const [isUpdating, setIsUpdating] = useState(false);
 
   // Derive styles based on role
-  let roleBadgeClass = "bg-gray-100 text-gray-500";
+  let roleBadgeClass = "bg-gray-100 text-gray-500 border-gray-100";
   let roleLabel = dictionary.admin.users.userCard.user;
+  let isBold = false;
 
   if (user.role === 'admin') {
-    roleBadgeClass = "bg-nordic text-white";
+    roleBadgeClass = "bg-nordic-dark text-white border-nordic-dark shadow-md";
     roleLabel = dictionary.admin.users.userCard.administrator;
+    isBold = true;
   } else if (user.role === 'broker') {
-    roleBadgeClass = "bg-primary/10 text-primary";
+    roleBadgeClass = "bg-blue-50 text-blue-700 border-blue-100";
     roleLabel = dictionary.admin.users.userCard.broker;
   } else if (user.role === 'agent') {
-    roleBadgeClass = "bg-primary/10 text-primary";
+    roleBadgeClass = "bg-emerald-50 text-emerald-700 border-emerald-100";
     roleLabel = dictionary.admin.users.userCard.agent;
   } else if (user.role === 'viewer') {
+    roleBadgeClass = "bg-gray-50 text-gray-400 border-gray-100 italic";
     roleLabel = dictionary.admin.users.userCard.viewer;
   }
 
@@ -35,14 +38,13 @@ export function UserCard({ user }: { user: any }) {
   }
 
   // Default image if missing profile info
-  const profileImage = "https://lh3.googleusercontent.com/aida-public/AB6AXuC56qX3A4ZIRCJqxha17327kptmQpANrrIT6CLj09DTQ7ZLjB0fF9cMlC1MCJKAs3hr5oUDilNrCcdzUdLAZtwX25YQblIBzVpUSa4XfyFc_WJDGvW0T1svVr884aNmze31Cl_2UkKik03EROGXyke1i6PuTAZaAtf8yMN8xLPJIAdQ5Gc1m_SqkCpADlwXPZ8fL-BWzj4Ck3PpZ1GjAGsyq9Ul9L3SmH_UnJzI-NbipFCmtQI2JJiB0TiUhogRjIBNn8TCUkubVhs";
-  // We extract username from email fallback
-  const displayName = user.email?.split('@')[0] || 'Unknown User';
+  const profileImage = user.avatar_url || "https://lh3.googleusercontent.com/aida-public/AB6AXuC56qX3A4ZIRCJqxha17327kptmQpANrrIT6CLj09DTQ7ZLjB0fF9cMlC1MCJKAs3hr5oUDilNrCcdzUdLAZtwX25YQblIBzVpUSa4XfyFc_WJDGvW0T1svVr884aNmze31Cl_2UkKik03EROGXyke1i6PuTAZaAtf8yMN8xLPJIAdQ5Gc1m_SqkCpADlwXPZ8fL-BWzj4Ck3PpZ1GjAGsyq9Ul9L3SmH_UnJzI-NbipFCmtQI2JJiB0TiUhogRjIBNn8TCUkubVhs";
+  const displayName = user.display_name || user.email?.split('@')[0] || 'Unknown User';
   const displayEmail = user.email || 'No email provided';
 
   return (
     <div className={`user-card group relative rounded-xl p-5 shadow-sm border flex flex-col md:grid md:grid-cols-12 gap-4 items-center transition-colors
-      ${user.role === 'admin' ? 'bg-white border-gray-100 z-10' : 'bg-white border-gray-100 hover:bg-active-green/50'}
+      ${user.role === 'admin' ? 'bg-white border-gray-100 z-10' : 'bg-white border-gray-100 hover:bg-emerald-50/30'}
     `}>
       {/* Details */}
       <div className="col-span-12 md:col-span-4 flex items-center w-full">
@@ -70,7 +72,7 @@ export function UserCard({ user }: { user: any }) {
 
       {/* Role & Status */}
       <div className="col-span-12 md:col-span-3 w-full flex items-center justify-between md:justify-start gap-4">
-        <span className={`inline-flex items-center px-2.5 py-1 rounded-md text-xs font-medium ${roleBadgeClass}`}>
+        <span className={`inline-flex items-center px-3 py-1.5 rounded-md text-[11px] border leading-none ${isBold ? 'font-bold tracking-wider' : 'font-semibold'} ${roleBadgeClass}`}>
           {roleLabel}
         </span>
         <div className="flex items-center text-xs text-nordic/60">
@@ -98,7 +100,7 @@ export function UserCard({ user }: { user: any }) {
           disabled={isUpdating}
           className={`inline-flex items-center px-4 py-2 text-xs font-medium rounded-lg focus:outline-none transition-colors w-full md:w-auto justify-center
             ${user.role === 'admin'
-              ? 'bg-primary text-white shadow-md hover:bg-primary-dark'
+              ? 'bg-primary text-nordic-dark shadow-md hover:bg-primary-dark font-bold'
               : 'border border-gray-200 bg-transparent text-nordic/70 hover:border-nordic hover:text-nordic group-hover:bg-white group-hover:shadow-sm'
             }
           `}
