@@ -49,8 +49,8 @@ export default function AdminNavbar() {
   }, []);
 
   const navItems = [
-    { label: 'Dashboard', href: '/admin/dashboard' },
-    { label: 'Properties', href: '/admin' },
+    { label: 'Dashboard', href: '/admin' },
+    { label: 'Properties', href: '/admin/properties' },
     { label: 'Users', href: '/admin/users' },
   ];
 
