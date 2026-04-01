@@ -1,132 +1,132 @@
-import { supabase, type DbProperty } from './supabase';
+import { supabase, type DbProperty } from'./supabase';
 
 export const PAGE_SIZE = 8;
 
 // Property type for the app (camelCase) — maps from DB snake_case
 export type Property = {
-  id: string;
-  title: string;
-  location: string;
-  price: number;
-  type: 'House' | 'Apartment' | 'Villa' | 'Penthouse';
-  bedrooms: number;
-  bathrooms: number;
-  area: number;
-  images: string[];
-  slug: string;
-  latitude: number;
-  longitude: number;
-  isFeatured: boolean;
-  isNewArrival: boolean;
-  forRent: boolean;
+ id: string;
+ title: string;
+ location: string;
+ price: number;
+ type:'House'|'Apartment'|'Villa'|'Penthouse';
+ bedrooms: number;
+ bathrooms: number;
+ area: number;
+ images: string[];
+ slug: string;
+ latitude: number;
+ longitude: number;
+ isFeatured: boolean;
+ isNewArrival: boolean;
+ forRent: boolean;
 };
 
 function mapProperty(row: DbProperty): Property {
-  return {
-    id: row.id,
-    title: row.title,
-    location: row.location,
-    price: row.price,
-    type: row.type,
-    bedrooms: row.bedrooms,
-    bathrooms: row.bathrooms,
-    area: row.area,
-    images: row.images,
-    slug: row.slug,
-    latitude: row.latitude,
-    longitude: row.longitude,
-    isFeatured: row.is_featured,
-    isNewArrival: row.is_new_arrival,
-    forRent: row.for_rent,
-  };
+ return {
+ id: row.id,
+ title: row.title,
+ location: row.location,
+ price: row.price,
+ type: row.type,
+ bedrooms: row.bedrooms,
+ bathrooms: row.bathrooms,
+ area: row.area,
+ images: row.images,
+ slug: row.slug,
+ latitude: row.latitude,
+ longitude: row.longitude,
+ isFeatured: row.is_featured,
+ isNewArrival: row.is_new_arrival,
+ forRent: row.for_rent,
+ };
 }
 
 export type PaginatedProperties = {
-  properties: Property[];
-  totalCount: number;
-  totalPages: number;
-  currentPage: number;
+ properties: Property[];
+ totalCount: number;
+ totalPages: number;
+ currentPage: number;
 };
 
 export type PropertyFilters = {
-  location?: string;
-  minPrice?: number;
-  maxPrice?: number;
-  type?: string;
-  bedrooms?: number;
-  bathrooms?: number;
+ location?: string;
+ minPrice?: number;
+ maxPrice?: number;
+ type?: string;
+ bedrooms?: number;
+ bathrooms?: number;
 };
 
 /** Fetch market properties (non-featured) with server-side pagination. */
 export async function getMarketProperties(page: number = 1, filters?: PropertyFilters): Promise<PaginatedProperties> {
-  const from = (page - 1) * PAGE_SIZE;
-  const to = from + PAGE_SIZE - 1;
+ const from = (page - 1) * PAGE_SIZE;
+ const to = from + PAGE_SIZE - 1;
 
-  let query = supabase
-    .from('properties')
-    .select('*', { count: 'exact' })
-    .eq('is_featured', false);
+ let query = supabase
+ .from('properties')
+ .select('*', { count:'exact'})
+ .eq('is_featured', false);
 
-  if (filters) {
-    if (filters.location) query = query.ilike('location', `%${filters.location}%`);
-    if (filters.minPrice) query = query.gte('price', filters.minPrice);
-    if (filters.maxPrice) query = query.lte('price', filters.maxPrice);
-    if (filters.type && filters.type !== 'All' && filters.type !== 'Any Type') query = query.eq('type', filters.type);
-    if (filters.bedrooms) query = query.gte('bedrooms', filters.bedrooms);
-    if (filters.bathrooms) query = query.gte('bathrooms', filters.bathrooms);
-  }
+ if (filters) {
+ if (filters.location) query = query.ilike('location',`%${filters.location}%`);
+ if (filters.minPrice) query = query.gte('price', filters.minPrice);
+ if (filters.maxPrice) query = query.lte('price', filters.maxPrice);
+ if (filters.type && filters.type !=='All'&& filters.type !=='Any Type') query = query.eq('type', filters.type);
+ if (filters.bedrooms) query = query.gte('bedrooms', filters.bedrooms);
+ if (filters.bathrooms) query = query.gte('bathrooms', filters.bathrooms);
+ }
 
-  const { data, error, count } = await query
-    .order('created_at', { ascending: true })
-    .range(from, to);
+ const { data, error, count } = await query
+ .order('created_at', { ascending: true })
+ .range(from, to);
 
-  if (error) {
-    console.error('Error fetching market properties:', error);
-    return { properties: [], totalCount: 0, totalPages: 0, currentPage: page };
-  }
+ if (error) {
+ console.error('Error fetching market properties:', error);
+ return { properties: [], totalCount: 0, totalPages: 0, currentPage: page };
+ }
 
-  const totalCount = count ?? 0;
-  const totalPages = Math.ceil(totalCount / PAGE_SIZE);
+ const totalCount = count ?? 0;
+ const totalPages = Math.ceil(totalCount / PAGE_SIZE);
 
-  return {
-    properties: (data as DbProperty[]).map(mapProperty),
-    totalCount,
-    totalPages,
-    currentPage: page,
-  };
+ return {
+ properties: (data as DbProperty[]).map(mapProperty),
+ totalCount,
+ totalPages,
+ currentPage: page,
+ };
 }
 
 /** Fetch featured properties (no pagination, typically small list). */
 export async function getFeaturedProperties(): Promise<Property[]> {
-  const { data, error } = await supabase
-    .from('properties')
-    .select('*')
-    .eq('is_featured', true)
-    .order('created_at', { ascending: false })
-    .limit(2);
+ const { data, error } = await supabase
+ .from('properties')
+ .select('*')
+ .eq('is_featured', true)
+ .order('created_at', { ascending: false })
+ .limit(2);
 
-  if (error) {
-    console.error('Error fetching featured properties:', error);
-    return [];
-  }
+ if (error) {
+ console.error('Error fetching featured properties:', error);
+ return [];
+ }
 
-  return (data as DbProperty[]).map(mapProperty);
+ return (data as DbProperty[]).map(mapProperty);
 }
 
 /** Fetch a single property by its slug. */
 export async function getPropertyBySlug(slug: string): Promise<Property | null> {
-  const { data, error } = await supabase
-    .from('properties')
-    .select('*')
-    .eq('slug', slug)
-    .single();
+ const { data, error } = await supabase
+ .from('properties')
+ .select('*')
+ .eq('slug', slug)
+ .single();
 
-  if (error || !data) {
-    if (error && error.code !== 'PGRST116') { // PGRST116 is code for "no rows returned" in single()
-      console.error(`Error fetching property by slug ${slug}:`, error);
-    }
-    return null;
-  }
+ if (error || !data) {
+ if (error && error.code !=='PGRST116') { // PGRST116 is code for"no rows returned"in single()
+ console.error(`Error fetching property by slug ${slug}:`, error);
+ }
+ return null;
+ }
 
-  return mapProperty(data as DbProperty);
+ return mapProperty(data as DbProperty);
 }
