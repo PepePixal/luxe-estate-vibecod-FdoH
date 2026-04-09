@@ -158,6 +158,61 @@
         "to": "to",
         "of": "of",
         "results": "results"
+      },
+      "form": {
+        "addTitle": "Add New Property",
+        "editTitle": "Edit Property",
+        "subtitle": "Fill in the details below to create a new property listing. Fields marked with * are mandatory.",
+        "saveDraft": "Save Draft",
+        "saveProperty": "Save Property",
+        "basicInfo": "Basic Information",
+        "propertyTitle": "Property Title",
+        "titlePlaceholder": "e.g. Modern Penthouse with Ocean View",
+        "price": "Price",
+        "pricePlaceholder": "0",
+        "status": "Status",
+        "statusOptions": {
+          "for-sale": "For Sale",
+          "for-rent": "For Rent",
+          "sold": "Sold"
+        },
+        "propertyType": "Property Type",
+        "typeOptions": {
+          "Apartment": "Apartment",
+          "House": "House",
+          "Villa": "Villa",
+          "Penthouse": "Penthouse"
+        },
+        "description": "Description",
+        "descriptionPlaceholder": "Describe the property features, neighborhood, and unique selling points...",
+        "characters": "characters",
+        "gallery": "Gallery",
+        "galleryFormats": "JPG, PNG, WEBP",
+        "uploadDrag": "Click or drag images here",
+        "uploadMax": "Max file size 5MB per image",
+        "mainImage": "Main",
+        "addMore": "Add More",
+        "location": "Location",
+        "address": "Address",
+        "addressPlaceholder": "Street Address, City",
+        "mapPreview": "Preview",
+        "details": "Details",
+        "area": "Area (m²)",
+        "areaPlaceholder": "0",
+        "yearBuilt": "Year Built",
+        "yearPlaceholder": "YYYY",
+        "bedrooms": "Bedrooms",
+        "bathrooms": "Bathrooms",
+        "parking": "Parking",
+        "amenities": "Amenities",
+        "amenityOptions": {
+          "Swimming Pool": "Swimming Pool",
+          "Garden": "Garden",
+          "Air Conditioning": "Air Conditioning",
+          "Smart Home": "Smart Home System"
+        },
+        "cancel": "Cancel",
+        "save": "Save"
       }
     },
     "users": {

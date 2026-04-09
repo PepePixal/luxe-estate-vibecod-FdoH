@@ -46,9 +46,9 @@ export default async function AdminPropertiesPage({
             <button className="bg-white border border-gray-200 text-nordic hover:bg-gray-50 px-4 py-2.5 rounded-lg text-sm font-medium transition-colors shadow-sm inline-flex items-center gap-2">
               <span className="material-icons text-base">filter_list</span> {dictionary.admin.properties.filter}
             </button>
-            <button className="bg-primary hover:bg-primary/90 text-white px-5 py-2.5 rounded-lg text-sm font-medium shadow-md shadow-primary/20 transition-all transform hover:-translate-y-0.5 inline-flex items-center gap-2">
+            <a href="/admin/properties/add" className="bg-primary hover:bg-primary/90 text-white px-5 py-2.5 rounded-lg text-sm font-medium shadow-md shadow-primary/20 transition-all transform hover:-translate-y-0.5 inline-flex items-center gap-2">
               <span className="material-icons text-base">add</span> {dictionary.admin.properties.addNew}
-            </button>
+            </a>
           </div>
         </div>
 
@@ -128,7 +128,7 @@ export default async function AdminPropertiesPage({
                     {property.price.toLocaleString()}
                     {dictionary.currency.position === 'after' ? ` ${dictionary.currency.symbol}` : ''}
                   </div>
-                  <div className="text-xs text-gray-400">{property.for_rent ? dictionary.admin.properties.table.monthly : dictionary.admin.properties.table.forSale}</div>
+                  <div className="text-xs text-gray-400">{property.status === 'for-rent' ? dictionary.admin.properties.table.monthly : dictionary.admin.properties.table.forSale}</div>
                 </div>
                 <div className="col-span-6 md:col-span-2">
                   <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-hint-green text-primary border border-primary/10">
@@ -137,9 +137,9 @@ export default async function AdminPropertiesPage({
                   </span>
                 </div>
                 <div className="col-span-12 md:col-span-2 flex items-center justify-end gap-2">
-                  <button className="p-2 rounded-lg text-gray-400 hover:text-primary hover:bg-hint-green/30 transition-all">
+                  <a href={`/admin/properties/${property.id}/edit`} className="p-2 rounded-lg text-gray-400 hover:text-primary hover:bg-hint-green/30 transition-all inline-block">
                     <span className="material-icons text-xl">edit</span>
-                  </button>
+                  </a>
                   <button className="p-2 rounded-lg text-gray-400 hover:text-red-600 hover:bg-red-50 transition-all">
                     <span className="material-icons text-xl">delete_outline</span>
                   </button>

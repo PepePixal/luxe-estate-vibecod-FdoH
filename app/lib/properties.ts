@@ -8,7 +8,7 @@ export type Property = {
  title: string;
  location: string;
  price: number;
- type:'House'|'Apartment'|'Villa'|'Penthouse';
+ type: 'House' | 'Apartment' | 'Villa' | 'Penthouse' | 'Commercial';
  bedrooms: number;
  bathrooms: number;
  area: number;
@@ -18,7 +18,11 @@ export type Property = {
  longitude: number;
  isFeatured: boolean;
  isNewArrival: boolean;
- forRent: boolean;
+ status?: 'for-sale' | 'for-rent' | 'sold';
+ description?: string;
+ yearBuilt?: number;
+ parking?: number;
+ amenities?: string[];
 };
 
 function mapProperty(row: DbProperty): Property {
@@ -37,7 +41,11 @@ function mapProperty(row: DbProperty): Property {
  longitude: row.longitude,
  isFeatured: row.is_featured,
  isNewArrival: row.is_new_arrival,
- forRent: row.for_rent,
+ status: row.status,
+ description: row.description,
+ yearBuilt: row.year_built,
+ parking: row.parking,
+ amenities: row.amenities,
  };
 }
 

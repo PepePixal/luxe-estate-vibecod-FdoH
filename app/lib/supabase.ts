@@ -11,7 +11,7 @@ export type DbProperty = {
  title: string;
  location: string;
  price: number;
- type:'House'|'Apartment'|'Villa'|'Penthouse';
+ type: 'House' | 'Apartment' | 'Villa' | 'Penthouse' | 'Commercial';
  bedrooms: number;
  bathrooms: number;
  area: number;
@@ -21,6 +21,10 @@ export type DbProperty = {
  longitude: number;
  is_featured: boolean;
  is_new_arrival: boolean;
- for_rent: boolean;
+ status?: 'for-sale' | 'for-rent' | 'sold';
+ description?: string;
+ year_built?: number;
+ parking?: number;
+ amenities?: string[];
  created_at: string;
 };

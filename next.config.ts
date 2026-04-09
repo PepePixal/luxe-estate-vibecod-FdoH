@@ -23,6 +23,11 @@ const nextConfig: NextConfig = {
         hostname: 'avatars.githubusercontent.com',
         pathname: '/**',
       },
+      {
+        protocol: 'https',
+        hostname: 'ubtmittpesblkkdxnkhf.supabase.co',
+        pathname: '/**',
+      },
     ],
   },
 };

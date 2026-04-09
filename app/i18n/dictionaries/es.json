@@ -158,6 +158,61 @@
         "to": "a",
         "of": "de",
         "results": "resultados"
+      },
+      "form": {
+        "addTitle": "Añadir Nueva Propiedad",
+        "editTitle": "Editar Propiedad",
+        "subtitle": "Rellena los detalles a continuación para crear un nuevo listado. Los campos marcados con * son obligatorios.",
+        "saveDraft": "Guardar Borrador",
+        "saveProperty": "Guardar Propiedad",
+        "basicInfo": "Información Básica",
+        "propertyTitle": "Título de la Propiedad",
+        "titlePlaceholder": "ej. Ático Moderno con Vistas al Mar",
+        "price": "Precio",
+        "pricePlaceholder": "0",
+        "status": "Estado",
+        "statusOptions": {
+          "for-sale": "En Venta",
+          "for-rent": "En Alquiler",
+          "sold": "Vendido"
+        },
+        "propertyType": "Tipo de Propiedad",
+        "typeOptions": {
+          "Apartment": "Apartamento",
+          "House": "Casa",
+          "Villa": "Villa",
+          "Penthouse": "Ático"
+        },
+        "description": "Descripción",
+        "descriptionPlaceholder": "Describe las características, el vecindario y los puntos atractivos de la propiedad...",
+        "characters": "caracteres",
+        "gallery": "Galería",
+        "galleryFormats": "JPG, PNG, WEBP",
+        "uploadDrag": "Haz clic o arrastra imágenes aquí",
+        "uploadMax": "Tamaño máximo 5MB por imagen",
+        "mainImage": "Principal",
+        "addMore": "Añadir Más",
+        "location": "Ubicación",
+        "address": "Dirección",
+        "addressPlaceholder": "Calle, Ciudad",
+        "mapPreview": "Vista Previa",
+        "details": "Detalles",
+        "area": "Área (m²)",
+        "areaPlaceholder": "0",
+        "yearBuilt": "Año Construcción",
+        "yearPlaceholder": "AAAA",
+        "bedrooms": "Dormitorios",
+        "bathrooms": "Baños",
+        "parking": "Parking",
+        "amenities": "Comodidades",
+        "amenityOptions": {
+          "Swimming Pool": "Piscina",
+          "Garden": "Jardín",
+          "Air Conditioning": "Aire Acondicionado",
+          "Smart Home": "Hogar Inteligente"
+        },
+        "cancel": "Cancelar",
+        "save": "Guardar"
       }
     },
     "users": {
