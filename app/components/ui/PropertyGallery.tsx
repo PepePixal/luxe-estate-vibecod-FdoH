@@ -13,7 +13,7 @@ interface PropertyGalleryProps {
 }
 
 export default function PropertyGallery({ images, title, isFeatured, isNewArrival, dictionary }: PropertyGalleryProps) {
- const defaultMainImage = images && images.length > 0 ? images[0] :'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80';
+ const defaultMainImage = images && images.length > 0 ? images[0] :'/placeholder-property.svg';
  
  const thumbnails = Array(4).fill(defaultMainImage).map((defaultImg, index) => {
  return images && images[index] ? images[index] : defaultImg;

@@ -85,7 +85,7 @@ export async function getMarketProperties(page: number = 1, filters?: PropertyFi
  }
 
  const { data, error, count } = await query
- .order('created_at', { ascending: true })
+ .order('created_at', { ascending: false })
  .range(from, to);
 
  if (error) {

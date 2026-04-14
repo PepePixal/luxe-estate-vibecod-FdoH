@@ -131,7 +131,7 @@ export default function PropertyForm({ dictionary, initialData }: Props) {
         bathrooms: Number(formData.bathrooms),
         parking: Number(formData.parking),
         amenities: formData.amenities,
-        images: images,
+        images: images.length > 0 ? images : ['/placeholder-property.svg'],
       };
 
       if (initialData?.id) {
