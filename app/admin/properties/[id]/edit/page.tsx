@@ -26,6 +26,8 @@ export default async function EditPropertyPage({ params }: { params: Promise<{ i
      type: property.type,
      description: property.description,
      location: property.location,
+     latitude: property.latitude,
+     longitude: property.longitude,
      area: property.area,
      yearBuilt: property.year_built,
      bedrooms: property.bedrooms,

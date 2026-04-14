@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect } from'react';
-import { MapContainer, TileLayer, Marker, Popup } from'react-leaflet';
+import { MapContainer, TileLayer, Marker, Popup, useMap } from'react-leaflet';
 import'leaflet/dist/leaflet.css';
 import L from'leaflet';
 
@@ -21,6 +21,14 @@ export interface LeafletMapProps {
  title: string;
 }
 
+function MapUpdater({ latitude, longitude }: { latitude: number, longitude: number }) {
+  const map = useMap();
+  useEffect(() => {
+    map.setView([latitude, longitude], map.getZoom());
+  }, [latitude, longitude, map]);
+  return null;
+}
+
 export default function LeafletMap({ latitude, longitude, title }: LeafletMapProps) {
  useEffect(() => {
  fixLeafletIcons();
@@ -38,6 +46,7 @@ export default function LeafletMap({ latitude, longitude, title }: LeafletMapPro
  attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
  url="https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png"
  />
+ <MapUpdater latitude={latitude} longitude={longitude} />
  <Marker position={[latitude, longitude]}>
  <Popup>
  <span className="font-semibold text-nordic">{title}</span>

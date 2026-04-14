@@ -23,10 +23,10 @@ export default function PropertyCard({ property, dictionary }: Props) {
  </button>
  <div 
  className={`absolute bottom-3 left-3 text-white text-xs font-bold px-2 py-1 rounded ${
- property.forRent ?'bg-mosque/90':'bg-nordic-dark/90'
+ property.status === 'for-rent' ?'bg-mosque/90':'bg-nordic-dark/90'
  }`}
  >
- {property.forRent ? dictionary.home.rent.toUpperCase() : dictionary.home.buy.toUpperCase()}
+ {property.status === 'for-rent' ? dictionary.home.rent.toUpperCase() : dictionary.home.buy.toUpperCase()}
  </div>
  </div>
  <div className="p-4 flex flex-col flex-grow">
@@ -35,7 +35,7 @@ export default function PropertyCard({ property, dictionary }: Props) {
  {dictionary.currency.position ==='before'&& dictionary.currency.symbol}
  {property.price.toLocaleString()}
  {dictionary.currency.position ==='after'&&`${dictionary.currency.symbol}`}
- {property.forRent && <span className="text-sm font-normal text-nordic-muted">/mo</span>}
+ {property.status === 'for-rent' && <span className="text-sm font-normal text-nordic-muted">/mo</span>}
  </h3>
  </div>
  <h4 className="text-nordic-dark font-medium truncate mb-1">

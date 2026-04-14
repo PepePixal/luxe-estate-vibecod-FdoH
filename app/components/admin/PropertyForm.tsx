@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { supabase } from "../../lib/supabase"; 
 import { Property } from "../../lib/properties";
+import DynamicMap from "../ui/DynamicMap";
 
 type Props = {
   dictionary: any;
@@ -25,6 +26,8 @@ export default function PropertyForm({ dictionary, initialData }: Props) {
     type: initialData?.type || "Apartment",
     description: initialData?.description || "",
     location: initialData?.location || "",
+    latitude: initialData?.latitude || "",
+    longitude: initialData?.longitude || "",
     area: initialData?.area || "",
     year_built: initialData?.yearBuilt || "",
     bedrooms: initialData?.bedrooms || 0,
@@ -109,53 +112,63 @@ export default function PropertyForm({ dictionary, initialData }: Props) {
     e.preventDefault();
     setLoading(true);
 
-    const payload = {
-      title: formData.title,
-      price: Number(formData.price),
-      status: formData.status,
-      type: formData.type,
-      description: formData.description,
-      location: formData.location,
-      area: formData.area ? Number(formData.area) : null,
-      year_built: formData.year_built ? Number(formData.year_built) : null,
-      bedrooms: Number(formData.bedrooms),
-      bathrooms: Number(formData.bathrooms),
-      parking: Number(formData.parking),
-      amenities: formData.amenities,
-      images: images,
-    };
+    try {
+        let parsedLat = parseFloat(String(formData.latitude).replace(',', '.'));
+        let parsedLng = parseFloat(String(formData.longitude).replace(',', '.'));
 
-    if (initialData?.id) {
-       // Update
-       const { error } = await supabase.from('properties')
-         .update(payload)
-         .eq('id', initialData.id);
-         
-       if (!error) {
-         router.push('/admin/properties');
-         router.refresh();
-       } else {
-         console.error("Supabase Error:", error);
-         alert(`Error guardando: ${JSON.stringify(error)} - ${error.message} - Hint: ${error.hint} - Details: ${error.details}`);
-       }
-    } else {
-       // Insert
-       const { error } = await supabase.from('properties')
-         .insert({
-           ...payload,
-           slug: generateSlug(formData.title)
-         });
-         
-       if (!error) {
-         router.push('/admin/properties');
-         router.refresh();
-       } else {
-         console.error("Supabase Error:", error);
-         alert(`Error creando propiedad: ${JSON.stringify(error)} | ${error.message} | Detalles: ${error.details}`);
-       }
+        const payload = {
+          title: formData.title,
+          price: Number(formData.price),
+          status: formData.status,
+          type: formData.type,
+          description: formData.description,
+          location: formData.location,
+          latitude: isNaN(parsedLat) ? 0 : parsedLat,
+          longitude: isNaN(parsedLng) ? 0 : parsedLng,
+        area: formData.area ? Number(formData.area) : null,
+        year_built: formData.year_built ? Number(formData.year_built) : null,
+        bedrooms: Number(formData.bedrooms),
+        bathrooms: Number(formData.bathrooms),
+        parking: Number(formData.parking),
+        amenities: formData.amenities,
+        images: images,
+      };
+
+      if (initialData?.id) {
+         // Update
+         const { error } = await supabase.from('properties')
+           .update(payload)
+           .eq('id', initialData.id);
+           
+         if (!error) {
+           router.push('/admin/properties');
+           router.refresh();
+         } else {
+           console.error("Supabase Error:", error);
+           alert(`Error guardando: ${JSON.stringify(error)} - ${error.message} - Hint: ${error.hint} - Details: ${error.details}`);
+         }
+      } else {
+         // Insert
+         const { error } = await supabase.from('properties')
+           .insert({
+             ...payload,
+             slug: generateSlug(formData.title)
+           });
+           
+         if (!error) {
+           router.push('/admin/properties');
+           router.refresh();
+         } else {
+           console.error("Supabase Error:", error);
+           alert(`Error creando propiedad: ${JSON.stringify(error)} | ${error.message} | Detalles: ${error.details}`);
+         }
+      }
+    } catch (err: any) {
+      console.error("Error in onSubmit:", err);
+      alert(`Ocurrió un error inesperado: ${err?.message || JSON.stringify(err)}`);
+    } finally {
+      setLoading(false);
     }
-    
-    setLoading(false);
   };
 
   const dict = dictionary.admin.properties.form;
@@ -288,13 +301,31 @@ export default function PropertyForm({ dictionary, initialData }: Props) {
                   <label htmlFor="location" className="block text-sm font-medium text-nordic mb-1.5 font-sf-pro">{dict.address}</label>
                   <input id="location" value={formData.location} onChange={handleInputChange} type="text" placeholder={dict.addressPlaceholder} className="w-full px-4 py-2.5 rounded-md border-gray-200 bg-white text-nordic placeholder-gray-400 focus:ring-1 focus:ring-mosque focus:border-mosque transition-all text-sm font-sf-pro" />
                </div>
-               <div className="relative h-48 w-full rounded-lg overflow-hidden bg-gray-100 border border-gray-200 group">
-                  <Image src="https://lh3.googleusercontent.com/aida-public/AB6AXuAS55FY7gfArnlTpNsdabJk9nBO5uQJgOwIsl8beO34JRZ9dMmjLoIkTuTUO72Y9L5tUmQqTReQWebUWadAWwLusGmRQiIict5sqY--yRaOxuYpTzfR4vv4RKh1ex6oxY64e0kbSeMudNO6pv-gG0WzVWs-pDfvQm5IoTQ1mT-tAV49LDkXAHZl317M1-D7eZw3N8o2ExKWTgg6oMAXOFVnkApIqnb7TZHekwSw8pWQxpJV2EKI8EQKQbQXJaSbjN8gB1n8b-ueWj8" alt="Map View" fill className="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-all duration-500" />
-                  <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                     <span className="bg-white/90 text-nordic px-3 py-1.5 rounded shadow-sm backdrop-blur-sm text-xs font-bold font-sf-pro flex items-center gap-1">
-                        <span className="material-icons text-sm text-mosque">map</span> {dict.mapPreview}
-                     </span>
+               <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <label htmlFor="latitude" className="block text-sm font-medium text-nordic mb-1.5 font-sf-pro">{dict.latitude}</label>
+                    <input id="latitude" value={formData.latitude} onChange={handleInputChange} type="text" placeholder={dict.latitudePlaceholder} className="w-full px-4 py-2.5 rounded-md border-gray-200 bg-white text-nordic placeholder-gray-400 focus:ring-1 focus:ring-mosque focus:border-mosque transition-all text-sm font-sf-pro" />
                   </div>
+                  <div>
+                    <label htmlFor="longitude" className="block text-sm font-medium text-nordic mb-1.5 font-sf-pro">{dict.longitude}</label>
+                    <input id="longitude" value={formData.longitude} onChange={handleInputChange} type="text" placeholder={dict.longitudePlaceholder} className="w-full px-4 py-2.5 rounded-md border-gray-200 bg-white text-nordic placeholder-gray-400 focus:ring-1 focus:ring-mosque focus:border-mosque transition-all text-sm font-sf-pro" />
+                  </div>
+               </div>
+               <div className="relative min-h-[300px] w-full rounded-lg overflow-hidden bg-gray-100 border border-gray-200 group">
+                  {(!isNaN(parseFloat(String(formData.latitude).replace(',', '.'))) && !isNaN(parseFloat(String(formData.longitude).replace(',', '.'))) && (parseFloat(String(formData.latitude).replace(',', '.')) !== 0 || parseFloat(String(formData.longitude).replace(',', '.')) !== 0)) ? (
+                     <div className="w-full h-full" style={{ isolation: 'isolate' }}>
+                        <DynamicMap latitude={parseFloat(String(formData.latitude).replace(',', '.'))} longitude={parseFloat(String(formData.longitude).replace(',', '.'))} title={formData.title || "Propiedad"} />
+                     </div>
+                  ) : (
+                     <>
+                        <Image src="https://lh3.googleusercontent.com/aida-public/AB6AXuAS55FY7gfArnlTpNsdabJk9nBO5uQJgOwIsl8beO34JRZ9dMmjLoIkTuTUO72Y9L5tUmQqTReQWebUWadAWwLusGmRQiIict5sqY--yRaOxuYpTzfR4vv4RKh1ex6oxY64e0kbSeMudNO6pv-gG0WzVWs-pDfvQm5IoTQ1mT-tAV49LDkXAHZl317M1-D7eZw3N8o2ExKWTgg6oMAXOFVnkApIqnb7TZHekwSw8pWQxpJV2EKI8EQKQbQXJaSbjN8gB1n8b-ueWj8" alt="Map View" fill className="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-all duration-500" />
+                        <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                           <span className="bg-white/90 text-nordic px-3 py-1.5 rounded shadow-sm backdrop-blur-sm text-xs font-bold font-sf-pro flex items-center gap-1">
+                              <span className="material-icons text-sm text-mosque">map</span> {dict.mapPreview}
+                           </span>
+                        </div>
+                     </>
+                  )}
                </div>
             </div>
          </div>
