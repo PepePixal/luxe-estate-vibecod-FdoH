@@ -53,6 +53,7 @@ export function UserCard({ user }: { user: any }) {
             src={profileImage}
             alt={displayName}
             fill
+            sizes="56px"
             className={`object-cover ${user.role === 'viewer' ? 'grayscale' : ''}`}
           />
           {user.role !== 'viewer' && (

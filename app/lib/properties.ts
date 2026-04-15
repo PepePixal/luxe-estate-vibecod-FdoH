@@ -63,6 +63,7 @@ export type PropertyFilters = {
  type?: string;
  bedrooms?: number;
  bathrooms?: number;
+ search?: string;
 };
 
 /** Fetch market properties (non-featured) with server-side pagination. */
@@ -76,12 +77,17 @@ export async function getMarketProperties(page: number = 1, filters?: PropertyFi
  .eq('is_featured', false);
 
  if (filters) {
- if (filters.location) query = query.ilike('location',`%${filters.location}%`);
- if (filters.minPrice) query = query.gte('price', filters.minPrice);
- if (filters.maxPrice) query = query.lte('price', filters.maxPrice);
- if (filters.type && filters.type !=='All'&& filters.type !=='Any Type') query = query.eq('type', filters.type);
- if (filters.bedrooms) query = query.gte('bedrooms', filters.bedrooms);
- if (filters.bathrooms) query = query.gte('bathrooms', filters.bathrooms);
+  if (filters.search) {
+   // Free-text search: matches title OR location
+   query = query.or(`title.ilike.%${filters.search}%,location.ilike.%${filters.search}%`);
+  } else if (filters.location) {
+   query = query.ilike('location', `%${filters.location}%`);
+  }
+  if (filters.minPrice) query = query.gte('price', filters.minPrice);
+  if (filters.maxPrice) query = query.lte('price', filters.maxPrice);
+  if (filters.type && filters.type !== 'All' && filters.type !== 'Any Type') query = query.eq('type', filters.type);
+  if (filters.bedrooms) query = query.gte('bedrooms', filters.bedrooms);
+  if (filters.bathrooms) query = query.gte('bathrooms', filters.bathrooms);
  }
 
  const { data, error, count } = await query

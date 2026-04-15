@@ -103,6 +103,8 @@ export default async function AdminPropertiesPage({
                       src={property.images?.[0] || '/placeholder-property.svg'}
                       alt={property.title}
                       fill
+                      unoptimized
+                      sizes="112px"
                       className="object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                   </div>

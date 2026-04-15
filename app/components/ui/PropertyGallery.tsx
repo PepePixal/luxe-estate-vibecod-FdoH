@@ -30,6 +30,7 @@ export default function PropertyGallery({ images, title, isFeatured, isNewArriva
  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
  src={activeImage}
  fill
+ sizes="(max-width: 1024px) 100vw, 66vw"
  priority
  />
  <div className="absolute top-4 left-4 flex gap-2">

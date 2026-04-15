@@ -270,7 +270,7 @@ export default function PropertyForm({ dictionary, initialData }: Props) {
                <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-6">
                   {images.map((img, i) => (
                     <div key={i} className="aspect-square rounded-lg overflow-hidden relative group shadow-sm">
-                      <Image src={img} alt="Gallery" fill className="w-full h-full object-cover" />
+                      <Image src={img} alt="Gallery" fill sizes="(max-width: 640px) 50vw, 25vw" className="w-full h-full object-cover" />
                       <div className="absolute inset-0 bg-nordic/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2 backdrop-blur-[2px]">
                          <button type="button" onClick={() => handleRemoveImage(i)} className="w-8 h-8 rounded-full bg-white text-red-500 hover:bg-red-50 flex items-center justify-center transition-colors"><span className="material-icons text-sm">delete</span></button>
                       </div>
@@ -318,7 +318,7 @@ export default function PropertyForm({ dictionary, initialData }: Props) {
                      </div>
                   ) : (
                      <>
-                        <Image src="https://lh3.googleusercontent.com/aida-public/AB6AXuAS55FY7gfArnlTpNsdabJk9nBO5uQJgOwIsl8beO34JRZ9dMmjLoIkTuTUO72Y9L5tUmQqTReQWebUWadAWwLusGmRQiIict5sqY--yRaOxuYpTzfR4vv4RKh1ex6oxY64e0kbSeMudNO6pv-gG0WzVWs-pDfvQm5IoTQ1mT-tAV49LDkXAHZl317M1-D7eZw3N8o2ExKWTgg6oMAXOFVnkApIqnb7TZHekwSw8pWQxpJV2EKI8EQKQbQXJaSbjN8gB1n8b-ueWj8" alt="Map View" fill className="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-all duration-500" />
+                        <Image src="https://lh3.googleusercontent.com/aida-public/AB6AXuAS55FY7gfArnlTpNsdabJk9nBO5uQJgOwIsl8beO34JRZ9dMmjLoIkTuTUO72Y9L5tUmQqTReQWebUWadAWwLusGmRQiIict5sqY--yRaOxuYpTzfR4vv4RKh1ex6oxY64e0kbSeMudNO6pv-gG0WzVWs-pDfvQm5IoTQ1mT-tAV49LDkXAHZl317M1-D7eZw3N8o2ExKWTgg6oMAXOFVnkApIqnb7TZHekwSw8pWQxpJV2EKI8EQKQbQXJaSbjN8gB1n8b-ueWj8" alt="Map View" fill sizes="(max-width: 1280px) 100vw, 33vw" className="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-all duration-500" />
                         <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
                            <span className="bg-white/90 text-nordic px-3 py-1.5 rounded shadow-sm backdrop-blur-sm text-xs font-bold font-sf-pro flex items-center gap-1">
                               <span className="material-icons text-sm text-mosque">map</span> {dict.mapPreview}
