@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { cookies } from 'next/headers';
 import { getDictionary, Locale } from '../../i18n';
 import Pagination from '../../components/ui/Pagination';
+import ToggleActiveButton from './ToggleActiveButton';
 
 export default async function AdminPropertiesPage({
   searchParams,
@@ -12,9 +13,9 @@ export default async function AdminPropertiesPage({
 }) {
   const supabase = await createClient();
   const cookieStore = await cookies();
-  const locale = (cookieStore.get("NEXT_LOCALE")?.value || "es") as Locale;
+  const locale = (cookieStore.get('NEXT_LOCALE')?.value || 'es') as Locale;
   const dictionary = getDictionary(locale);
-  
+
   const params = await searchParams;
   const currentPage = Number(params.page) || 1;
   const pageSize = 10;
@@ -29,8 +30,8 @@ export default async function AdminPropertiesPage({
 
   const totalCount = count || 0;
   const totalPages = Math.ceil(totalCount / pageSize);
+  const activeCount = properties?.filter((p: any) => p.is_active !== false).length ?? 0;
 
-  // Fallback properties from HTML if none in DB
   const displayProperties = properties?.length ? properties : [];
 
   return (
@@ -66,7 +67,7 @@ export default async function AdminPropertiesPage({
           <div className="bg-white p-5 rounded-xl border border-primary/10 shadow-sm flex items-center justify-between pointer-events-none">
             <div>
               <p className="text-sm font-medium text-gray-500">{dictionary.admin.properties.stats.activeProperties}</p>
-              <p className="text-2xl font-bold text-nordic mt-1">{totalCount}</p>
+              <p className="text-2xl font-bold text-nordic mt-1">{activeCount}</p>
             </div>
             <div className="h-10 w-10 rounded-full bg-hint-green flex items-center justify-center text-primary">
               <span className="material-icons">check_circle</span>
@@ -95,59 +96,82 @@ export default async function AdminPropertiesPage({
 
           {/* List Items from DB */}
           {displayProperties.length > 0 ? (
-            displayProperties.map((property: any) => (
-              <div key={property.id} className="group grid grid-cols-1 md:grid-cols-12 gap-4 px-6 py-5 border-b border-gray-100 hover:bg-background-light transition-colors items-center">
-                <div className="col-span-12 md:col-span-6 flex gap-4 items-center">
-                  <div className="relative h-20 w-28 flex-shrink-0 rounded-lg overflow-hidden bg-gray-200">
-                    <Image
-                      src={property.images?.[0] || '/placeholder-property.svg'}
-                      alt={property.title}
-                      fill
-                      unoptimized
-                      sizes="112px"
-                      className="object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-bold text-nordic group-hover:text-primary transition-colors cursor-pointer">{property.title}</h3>
-                    <p className="text-sm text-gray-500">{property.location}</p>
-                    <div className="flex items-center gap-3 mt-1.5 text-xs text-gray-400">
-                      <span className="flex items-center gap-1"><span className="material-icons text-[14px]">bed</span> {property.bedrooms} {dictionary.property.beds}</span>
-                      <span className="w-1 h-1 rounded-full bg-gray-300"></span>
-                      <span className="flex items-center gap-1"><span className="material-icons text-[14px]">bathtub</span> {property.bathrooms} {dictionary.property.baths}</span>
-                      {property.area && (
-                        <>
-                          <span className="w-1 h-1 rounded-full bg-gray-300"></span>
-                          <span>{property.area} {dictionary.property.sqft}</span>
-                        </>
-                      )}
+            displayProperties.map((property: any) => {
+              const isActive = property.is_active !== false; // default true for old rows
+              return (
+                <div
+                  key={property.id}
+                  className={`group grid grid-cols-1 md:grid-cols-12 gap-4 px-6 py-5 border-b border-gray-100 transition-colors items-center ${
+                    isActive ? 'hover:bg-background-light' : 'bg-gray-50/70 opacity-60'
+                  }`}
+                >
+                  <div className="col-span-12 md:col-span-6 flex gap-4 items-center">
+                    <div className="relative h-20 w-28 flex-shrink-0 rounded-lg overflow-hidden bg-gray-200">
+                      <Image
+                        src={property.images?.[0] || '/placeholder-property.svg'}
+                        alt={property.title}
+                        fill
+                        unoptimized
+                        sizes="112px"
+                        className={`object-cover transition-transform duration-500 ${isActive ? 'group-hover:scale-105' : 'grayscale'}`}
+                      />
+                    </div>
+                    <div>
+                      <h3 className={`text-lg font-bold transition-colors cursor-pointer ${isActive ? 'text-nordic group-hover:text-primary' : 'text-gray-400'}`}>
+                        {property.title}
+                      </h3>
+                      <p className="text-sm text-gray-500">{property.location}</p>
+                      <div className="flex items-center gap-3 mt-1.5 text-xs text-gray-400">
+                        <span className="flex items-center gap-1"><span className="material-icons text-[14px]">bed</span> {property.bedrooms} {dictionary.property.beds}</span>
+                        <span className="w-1 h-1 rounded-full bg-gray-300"></span>
+                        <span className="flex items-center gap-1"><span className="material-icons text-[14px]">bathtub</span> {property.bathrooms} {dictionary.property.baths}</span>
+                        {property.area && (
+                          <>
+                            <span className="w-1 h-1 rounded-full bg-gray-300"></span>
+                            <span>{property.area} {dictionary.property.sqft}</span>
+                          </>
+                        )}
+                      </div>
                     </div>
                   </div>
-                </div>
-                <div className="col-span-6 md:col-span-2">
-                  <div className="text-base font-semibold text-nordic">
-                    {dictionary.currency.position === 'before' ? dictionary.currency.symbol : ''}
-                    {property.price.toLocaleString()}
-                    {dictionary.currency.position === 'after' ? ` ${dictionary.currency.symbol}` : ''}
+                  <div className="col-span-6 md:col-span-2">
+                    <div className="text-base font-semibold text-nordic">
+                      {dictionary.currency.position === 'before' ? dictionary.currency.symbol : ''}
+                      {property.price.toLocaleString()}
+                      {dictionary.currency.position === 'after' ? ` ${dictionary.currency.symbol}` : ''}
+                    </div>
+                    <div className="text-xs text-gray-400">{property.status === 'for-rent' ? dictionary.admin.properties.table.monthly : dictionary.admin.properties.table.forSale}</div>
                   </div>
-                  <div className="text-xs text-gray-400">{property.status === 'for-rent' ? dictionary.admin.properties.table.monthly : dictionary.admin.properties.table.forSale}</div>
+                  <div className="col-span-6 md:col-span-2">
+                    {isActive ? (
+                      <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-hint-green text-primary border border-primary/10">
+                        <span className="w-1.5 h-1.5 rounded-full bg-primary mr-1.5"></span>
+                        {dictionary.admin.properties.table.active}
+                      </span>
+                    ) : (
+                      <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-500 border border-gray-200">
+                        <span className="w-1.5 h-1.5 rounded-full bg-gray-400 mr-1.5"></span>
+                        {dictionary.admin.properties.table.inactive}
+                      </span>
+                    )}
+                  </div>
+                  <div className="col-span-12 md:col-span-2 flex items-center justify-end gap-2">
+                    <ToggleActiveButton
+                      propertyId={property.id}
+                      isActive={isActive}
+                      labelActivate={dictionary.admin.properties.table.activate}
+                      labelDeactivate={dictionary.admin.properties.table.deactivate}
+                    />
+                    <a href={`/admin/properties/${property.id}/edit`} className="p-2 rounded-lg text-gray-400 hover:text-primary hover:bg-hint-green/30 transition-all inline-block">
+                      <span className="material-icons text-xl">edit</span>
+                    </a>
+                    <button className="p-2 rounded-lg text-gray-400 hover:text-red-600 hover:bg-red-50 transition-all">
+                      <span className="material-icons text-xl">delete_outline</span>
+                    </button>
+                  </div>
                 </div>
-                <div className="col-span-6 md:col-span-2">
-                  <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-hint-green text-primary border border-primary/10">
-                    <span className="w-1.5 h-1.5 rounded-full bg-primary mr-1.5"></span>
-                    {dictionary.admin.properties.table.active}
-                  </span>
-                </div>
-                <div className="col-span-12 md:col-span-2 flex items-center justify-end gap-2">
-                  <a href={`/admin/properties/${property.id}/edit`} className="p-2 rounded-lg text-gray-400 hover:text-primary hover:bg-hint-green/30 transition-all inline-block">
-                    <span className="material-icons text-xl">edit</span>
-                  </a>
-                  <button className="p-2 rounded-lg text-gray-400 hover:text-red-600 hover:bg-red-50 transition-all">
-                    <span className="material-icons text-xl">delete_outline</span>
-                  </button>
-                </div>
-              </div>
-            ))
+              );
+            })
           ) : (
             <div className="px-6 py-10 text-center text-gray-500">
               No se encontraron propiedades.
@@ -156,7 +180,7 @@ export default async function AdminPropertiesPage({
 
           {/* Pagination */}
           <div className="px-6 py-4 border-t border-gray-100 bg-gray-50/50">
-            <Pagination 
+            <Pagination
               currentPage={currentPage}
               totalPages={totalPages}
               totalCount={totalCount}

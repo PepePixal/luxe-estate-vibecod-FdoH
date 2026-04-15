@@ -150,6 +150,9 @@
         "monthly": "Monthly",
         "forSale": "For Sale",
         "active": "Active",
+        "inactive": "Inactive",
+        "activate": "Activate property",
+        "deactivate": "Deactivate property",
         "edit": "Edit",
         "delete": "Delete"
       },
